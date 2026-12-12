@@ -35,7 +35,7 @@ The Lake executable reads `{"items":[{"id","parents"}]}` or a bare array of
 those objects. It does not normalize AMEP or Agent WEX packets. The Python
 module does, then applies the same walk.
 
-## AMEP / Staford Titus
+## AMEP
 
 `amep-worked-case-1.json` is a minimal session in the shape of the public AMEP
 spec (`stafordtituss/amep`, `spec/amep-v0.2.md`), not a packet from that

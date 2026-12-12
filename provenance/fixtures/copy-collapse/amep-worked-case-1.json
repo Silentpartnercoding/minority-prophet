@@ -3,7 +3,7 @@
   "label": "exploratory fixture",
   "not_a_signed_packet": true,
   "provenance": {
-    "shape": "Staford Titus Selvaraj, AMEP spec v0.2 section 5.3 (grants are a set of products; plain actions and resources are one grant) and section 6 (canonical action and resource patterns). Parent edges follow section 5.4 mandate, 5.8 invocation.authority_ref, 5.9 effect.invocation, and 5.14 call_statement.invocation. The session shape follows interop/jfrog-ape/make_examples.py scope-FIN-3678. IETF draft-stafordtituss-agentic-mandate-evidence section 6 is the call-statement account of the same call.",
+    "shape": "AMEP spec v0.2 section 5.3 (grants are a set of products; plain actions and resources are one grant) and section 6 (canonical action and resource patterns). Parent edges follow section 5.4 mandate, 5.8 invocation.authority_ref, 5.9 effect.invocation, and 5.14 call_statement.invocation. The session shape follows interop/jfrog-ape/make_examples.py scope-FIN-3678. IETF draft-stafordtituss-agentic-mandate-evidence section 6 is the call-statement account of the same call.",
     "live_packets": "Not vendored. See README.md in this directory for the drop-in path. Proofs are omitted on purpose: this check does not verify signatures, and these objects are not evidence."
   },
   "readings": {

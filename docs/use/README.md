@@ -55,7 +55,7 @@ python -m provenance.copy_collapse \
 ```
 
 The Lean statements this count follows, and where to point the tool at a real
-Staford Titus packet or WEX receipt, are in
+AMEP packet or WEX receipt, are in
 [Copy-collapse fixtures](../../provenance/fixtures/copy-collapse/README.md).
 Generic receipt lists also run as `lake exe copycollapse` from `formal/lean`
 after `lake build`.
