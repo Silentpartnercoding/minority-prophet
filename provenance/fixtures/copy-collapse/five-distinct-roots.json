@@ -1,0 +1,11 @@
+{
+  "schema": "minority-prophet.copy-collapse.v1",
+  "note": "Five parentless receipts. rootSet has five members. Exploratory fixture, not a canonical result.",
+  "items": [
+    {"id": "a", "parents": []},
+    {"id": "b", "parents": []},
+    {"id": "c", "parents": []},
+    {"id": "d", "parents": []},
+    {"id": "e", "parents": []}
+  ]
+}

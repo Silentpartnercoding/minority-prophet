@@ -1,0 +1,11 @@
+{
+  "schema": "minority-prophet.copy-collapse.v1",
+  "note": "Three copies of A and two of B. Exploratory fixture, not a canonical result.",
+  "items": [
+    {"id": "a1", "parents": ["A"]},
+    {"id": "a2", "parents": ["A"]},
+    {"id": "a3", "parents": ["A"]},
+    {"id": "b1", "parents": ["B"]},
+    {"id": "b2", "parents": ["B"]}
+  ]
+}

@@ -41,6 +41,25 @@ for security, telemetry, and deployment limits.
 The engine returns evidence-structure assessments, never a truth label or
 authorization to take a protected action.
 
+## Count roots after copy-collapse
+
+Recorded copies of one source are one root. The checker reads a JSON receipt
+list, an AMEP packet, or Agent WEX observations and prints the input count, the
+independent-root count, and which receipts collapsed together. It does not
+score confidence and it does not authorize an action.
+
+```bash
+python -m provenance.copy_collapse \
+  provenance/fixtures/copy-collapse/amep-worked-case-1.json \
+  provenance/fixtures/copy-collapse/wex-many-nodes-one-controller.json
+```
+
+The Lean statements this count follows, and where to point the tool at a real
+Staford Titus packet or WEX receipt, are in
+[Copy-collapse fixtures](../../provenance/fixtures/copy-collapse/README.md).
+Generic receipt lists also run as `lake exe copycollapse` from `formal/lean`
+after `lake build`.
+
 ## Reproduce and verify
 
 ```bash

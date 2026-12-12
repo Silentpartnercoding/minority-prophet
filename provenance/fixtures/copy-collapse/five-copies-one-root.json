@@ -1,0 +1,11 @@
+{
+  "schema": "minority-prophet.copy-collapse.v1",
+  "note": "Five receipts recording the same parent. Copy.addCopy_root_card keeps one root. Exploratory fixture, not a canonical result.",
+  "items": [
+    {"id": "c1", "parents": ["src"]},
+    {"id": "c2", "parents": ["src"]},
+    {"id": "c3", "parents": ["src"]},
+    {"id": "c4", "parents": ["src"]},
+    {"id": "c5", "parents": ["src"]}
+  ]
+}
