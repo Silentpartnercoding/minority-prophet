@@ -37,9 +37,8 @@ module does, then applies the same walk.
 
 ## AMEP
 
-`amep-worked-case-1.json` is a minimal session in the shape of the public AMEP
-spec (`stafordtituss/amep`, `spec/amep-v0.2.md`), not a packet from that
-repository.
+`amep-worked-case-1.json` is a minimal session in the shape of AMEP spec v0.2,
+not a packet copied from a published suite.
 
 - Section 5.3: a claim set carries `grants`, a list of `{actions, resources}`
   products, or plain `actions` and `resources`, which are one grant. The
@@ -51,8 +50,8 @@ repository.
   other canonical forms) are the contents of that one mandate.
 - An invocation's `authority_ref` is a recorded parent edge to the mandate.
   An effect's and a call statement's `invocation` is a parent edge to that
-  invocation. Call statements are AMEP section 5.14, which the IETF draft
-  `draft-stafordtituss-agentic-mandate-evidence` discusses in its section 6.
+  invocation. Call statements are AMEP section 5.14, which the AMEP IETF draft
+  discusses in its section 6.
 - Cited-grant reading: 10 records, or 4 grant rows, or 3 invocations that name
   the mandate. Set-based copy-collapse: 1 root, `scope-FIN-3678`.
 
@@ -62,9 +61,8 @@ omitted. This check does not verify signatures.
 
 ### Dropping a real packet in
 
-Live AMEP suites are published by `stafordtituss/amep` (vectors on GitHub, and
-the preprint linked from that repo's `CITATION.cff` / Zenodo metadata). They
-are not copied into this repository.
+Live AMEP suites are not copied into this repository. The record shape is
+AMEP spec v0.2.
 
 Put a packet JSON next to these fixtures, or anywhere else, and pass that path.
 Accepted shapes:
