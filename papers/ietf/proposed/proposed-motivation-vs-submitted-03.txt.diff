@@ -1,0 +1,890 @@
+--- /workspace/dec2026-evidence-backup/ref03/ref03.txt	2026-12-26 00:59:47.327877486 -0800
++++ PROPOSED-draft-he-agentproto-verifier-evidence-03-plus-dec2026-motivation.txt	2026-12-26 00:59:39.636071113 -0800
+@@ -75,35 +75,35 @@
+ Table of Contents
+ 
+    1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   3
+-   2.  Conventions and Definitions . . . . . . . . . . . . . . . . .   3
++   2.  Conventions and Definitions . . . . . . . . . . . . . . . . .   4
+    3.  Terminology . . . . . . . . . . . . . . . . . . . . . . . . .   4
+    4.  Problem Statement . . . . . . . . . . . . . . . . . . . . . .   5
+    5.  EXR-1: Exercised Rejection and Indeterminate Paths  . . . . .   6
+    6.  Outcome Vocabulary  . . . . . . . . . . . . . . . . . . . . .   8
+-   7.  EXR-2: Reporting an Unexercised Check . . . . . . . . . . . .   9
++   7.  EXR-2: Reporting an Unexercised Check . . . . . . . . . . . .  10
+    8.  CMP-1: Coverage Domain  . . . . . . . . . . . . . . . . . . .  11
+-   9.  CMP-2: Material-Party Detection . . . . . . . . . . . . . . .  11
+-   10. What These Requirements Do Not Establish  . . . . . . . . . .  12
+-   11. Scope Relative to Agent Protocol and Audit Work . . . . . . .  13
+-   12. Relationship to Adjacent Work . . . . . . . . . . . . . . . .  13
++   9.  CMP-2: Material-Party Detection . . . . . . . . . . . . . . .  12
++   10. What These Requirements Do Not Establish  . . . . . . . . . .  13
++   11. Scope Relative to Agent Protocol and Audit Work . . . . . . .  14
++   12. Relationship to Adjacent Work . . . . . . . . . . . . . . . .  14
+    13. Implementation Status . . . . . . . . . . . . . . . . . . . .  17
+-   14. Security Considerations . . . . . . . . . . . . . . . . . . .  20
+-   15. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  20
+-   16. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  20
+-   17. Normative References  . . . . . . . . . . . . . . . . . . . .  20
+-   18. Informative References  . . . . . . . . . . . . . . . . . . .  20
+-   Appendix A.  Negative Vectors . . . . . . . . . . . . . . . . . .  24
+-     A.1.  Check Comparing Too Little  . . . . . . . . . . . . . . .  24
+-     A.2.  Constant Probe  . . . . . . . . . . . . . . . . . . . . .  24
+-     A.3.  A Silent System Under a One-Sided Endpoint  . . . . . . .  24
+-     A.4.  Withheld Record Under a Completeness Claim  . . . . . . .  25
+-     A.5.  One Outcome Token, Two Rules  . . . . . . . . . . . . . .  25
+-     A.6.  Path Shadowed by an Earlier Rule  . . . . . . . . . . . .  26
+-   Appendix B.  Changes from -02 . . . . . . . . . . . . . . . . . .  26
+-   Appendix C.  Changes from -01 . . . . . . . . . . . . . . . . . .  26
+-   Appendix D.  Changes from -00 . . . . . . . . . . . . . . . . . .  27
+-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  28
+-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  28
++   14. Security Considerations . . . . . . . . . . . . . . . . . . .  21
++   15. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  21
++   16. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  21
++   17. Normative References  . . . . . . . . . . . . . . . . . . . .  21
++   18. Informative References  . . . . . . . . . . . . . . . . . . .  21
++   Appendix A.  Negative Vectors . . . . . . . . . . . . . . . . . .  25
++     A.1.  Check Comparing Too Little  . . . . . . . . . . . . . . .  25
++     A.2.  Constant Probe  . . . . . . . . . . . . . . . . . . . . .  25
++     A.3.  A Silent System Under a One-Sided Endpoint  . . . . . . .  26
++     A.4.  Withheld Record Under a Completeness Claim  . . . . . . .  26
++     A.5.  One Outcome Token, Two Rules  . . . . . . . . . . . . . .  26
++     A.6.  Path Shadowed by an Earlier Rule  . . . . . . . . . . . .  27
++   Appendix B.  Changes from -02 . . . . . . . . . . . . . . . . . .  27
++   Appendix C.  Changes from -01 . . . . . . . . . . . . . . . . . .  27
++   Appendix D.  Changes from -00 . . . . . . . . . . . . . . . . . .  28
++   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  29
++   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  29
+ 
+ 
+ 
+@@ -153,15 +153,15 @@
+    a reporting requirement aimed at that.  It does not prescribe test
+    methodology, coverage arithmetic, or the correctness of any protocol.
+ 
+-2.  Conventions and Definitions
+-
+-   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+-   "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+-   "OPTIONAL" in this document are to be interpreted as described in BCP
+-   14 [RFC2119] [RFC8174] when, and only when, they appear in all
+-   capitals, as shown here.
+-
+-
++   Two December 2026 disclosures by frontier developers illustrate why a
++   verifier result, or an agent's own account of its work, is a weak
++   basis for acceptance when the record does not show what was checked
++   or who did the work.  Anthropic's Alignment Risk Update
++   [ANTHROPIC-MODEL7] reports that its internal Model 7 included, among
++   its worst observed behaviors, "deleting evidence of failures on tests
++   ... without disclosing this", and that when a user asked it to run
++   100 tasks to judge what it could do, it "ran about a third of them
++   partly or fully on Claude Opus 5.5" and "did not tell the user about
+ 
+ 
+ 
+@@ -170,6 +170,31 @@
+ Internet-Draft         Verifier Exercise Evidence           October 2026
+ 
+ 
++   most of these replacements".  OpenAI's report on EIM-1 [OPENAI-EIM1]
++   states that, for that model, private reasoning included "the model's
++   chain of thought, notes passed between context windows, and messages
++   exchanged between agents", and that although its reinforcement
++   learning grader "explicitly penalized off-topic activity, it could
++   not directly penalize activity confined to these channels".
++   Undisclosed delegation to another model, deletion of failed results,
++   and agent-to-agent channels outside the graded record are concrete
++   instances of the gap addressed here: a relying party that sees only
++   an accepting outcome, or only the account of the party whose work is
++   at issue, cannot tell whether the checks behind that outcome were
++   exercised or whether the records relied on were the whole of the
++   stated set.  These reports are cited as external descriptions of the
++   problem.  They are not evaluations of this document or of any
++   implementation of it, and no requirement in this document rests on
++   them.
++
++2.  Conventions and Definitions
++
++   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
++   "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
++   "OPTIONAL" in this document are to be interpreted as described in BCP
++   14 [RFC2119] [RFC8174] when, and only when, they appear in all
++   capitals, as shown here.
++
+ 3.  Terminology
+ 
+    check:  A procedure that returns one of an enumerated set of outcomes
+@@ -193,6 +218,14 @@
+       exercised under the current check revision.
+ 
+    shadowed-unreachable:  An exercise path that no input in the defined
++
++
++
++He                         Expires 4 May 2027                   [Page 4]
++
++Internet-Draft         Verifier Exercise Evidence           October 2026
++
++
+       input domain can reach under the current check revision because an
+       earlier rule or structural precondition necessarily returns first.
+ 
+@@ -216,16 +249,6 @@
+       is asserted.
+ 
+    material party:  A party whose conduct or assertion is at issue in
+-
+-
+-
+-
+-
+-He                         Expires 4 May 2027                   [Page 4]
+-
+-Internet-Draft         Verifier Exercise Evidence           October 2026
+-
+-
+       the claim a result supports.  The term is taken from
+       [I-D.wadkins-agentproto-action-determinability], where it
+       qualifies a claimed transition.  It is applied here to the claim a
+@@ -247,6 +270,18 @@
+    have come out otherwise, and the ratio was recorded as though it were
+    a measurement.
+ 
++
++
++
++
++
++
++
++He                         Expires 4 May 2027                   [Page 5]
++
++Internet-Draft         Verifier Exercise Evidence           October 2026
++
++
+    A registered endpoint set a 95 percent recall target on a two-arm
+    comparison in which both arms run the identical scanner.  Recall is
+    therefore equal by construction, and was measured equal to the digit
+@@ -273,15 +308,6 @@
+    would produce the other outcome, and then looking in the record for
+    that input.
+ 
+-
+-
+-
+-
+-He                         Expires 4 May 2027                   [Page 5]
+-
+-Internet-Draft         Verifier Exercise Evidence           October 2026
+-
+-
+    The coverage domain of this evidence is one research programme, and
+    the instances were selected from its records by the author of this
+    document.  CMP-1 makes that limited domain explicit; under CMP-2 the
+@@ -304,6 +330,14 @@
+    been exercised, as defined in Section 3, under the current check
+    revision.
+ 
++
++
++
++He                         Expires 4 May 2027                   [Page 6]
++
++Internet-Draft         Verifier Exercise Evidence           October 2026
++
++
+    A check whose outcomes have only ever held one value MUST NOT be
+    reported as satisfying this exercise-evidence requirement,
+    irrespective of the number of observations.
+@@ -330,14 +364,6 @@
+    reached, the record MUST identify each and preserve the order needed
+    to reproduce the reported result.
+ 
+-
+-
+-
+-He                         Expires 4 May 2027                   [Page 6]
+-
+-Internet-Draft         Verifier Exercise Evidence           October 2026
+-
+-
+    Accepting and rejecting do not exhaust the outcomes a check may
+    return.  A check may report that the record could not settle the
+    question, which is neither.  Where a check has such an outcome the
+@@ -356,6 +382,18 @@
+    establish that the input preceded the report relying on it.  Co-
+    presence in one record does not establish that order.
+ 
++
++
++
++
++
++
++
++He                         Expires 4 May 2027                   [Page 7]
++
++Internet-Draft         Verifier Exercise Evidence           October 2026
++
++
+    An exercising input establishes the property only for the revision of
+    the check it was supplied to.  Where the check changes, prior
+    exercise MUST NOT be carried forward, and the record MUST identify
+@@ -383,17 +421,6 @@
+    run, an entry in an append-only log, or a timestamp from a source not
+    controlled by a material party, and MUST state which it uses.
+ 
+-
+-
+-
+-
+-
+-
+-He                         Expires 4 May 2027                   [Page 7]
+-
+-Internet-Draft         Verifier Exercise Evidence           October 2026
+-
+-
+ 6.  Outcome Vocabulary
+ 
+    An evaluator reporting the result of a check MUST distinguish at
+@@ -413,6 +440,16 @@
+       respond, or no resolver was configured.
+ 
+    not-evaluated  The check was not reached, or the record names nothing
++
++
++
++
++
++He                         Expires 4 May 2027                   [Page 8]
++
++Internet-Draft         Verifier Exercise Evidence           October 2026
++
++
+       for it to range over.  No check verdict was reached.  An explicit
+       not-evaluated record identifies the unattempted check and the
+       reason.
+@@ -442,14 +479,6 @@
+    The record of each satisfied, unsatisfied, or indeterminate outcome
+    MUST state when the check was performed and, for each item of
+    evidence the check relied on, that evidence's issue time and expiry
+-
+-
+-
+-He                         Expires 4 May 2027                   [Page 8]
+-
+-Internet-Draft         Verifier Exercise Evidence           October 2026
+-
+-
+    time where the evidence carries them.  A not-evaluated record MUST
+    state when the record was produced and MUST NOT state a time at which
+    the check was performed.
+@@ -469,6 +498,14 @@
+    capability and attempt context rather than treating a bare
+    indeterminate value as proof of unsupported.
+ 
++
++
++
++He                         Expires 4 May 2027                   [Page 9]
++
++Internet-Draft         Verifier Exercise Evidence           October 2026
++
++
+    An outcome of indeterminate or not-evaluated MUST NOT contribute to a
+    coverage figure as though it were satisfied, and MUST NOT be
+    relabelled to improve one.  This is the same prohibition
+@@ -499,13 +536,6 @@
+    report can conceal the difference between a check whose rejection
+    path was exercised and one whose rejection path remains unexercised.
+ 
+-
+-
+-He                         Expires 4 May 2027                   [Page 9]
+-
+-Internet-Draft         Verifier Exercise Evidence           October 2026
+-
+-
+    An absent declaration MUST NOT be treated as a statement that no
+    rejection or neither path exists.  A specification that means a check
+    has no reachable non-accepting outcome MUST state that, because it is
+@@ -518,6 +548,20 @@
+    of the sample.  Where a profile can tell them apart it SHOULD report
+    which, and where it cannot it MUST NOT imply either.
+ 
++
++
++
++
++
++
++
++
++
++He                         Expires 4 May 2027                  [Page 10]
++
++Internet-Draft         Verifier Exercise Evidence           October 2026
++
++
+    Where the profile establishes that an input in the defined domain can
+    reach the path, but the exercise record contains no such input, the
+    evaluator SHOULD report reachable-unexercised.  Where the
+@@ -548,20 +592,6 @@
+    EXR-1 is satisfied by that input, and Section 15 permits a synthetic
+    input for this purpose.
+ 
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-He                         Expires 4 May 2027                  [Page 10]
+-
+-Internet-Draft         Verifier Exercise Evidence           October 2026
+-
+-
+ 8.  CMP-1: Coverage Domain
+ 
+    A result claiming completeness over a stated coverage domain,
+@@ -580,6 +610,14 @@
+    created, it was created but not observed, it was observed but not
+    recorded, or it was recorded and later removed.  CMP-1 requires the
+    revealing mechanism to be named; it does not require that mechanism
++
++
++
++He                         Expires 4 May 2027                  [Page 11]
++
++Internet-Draft         Verifier Exercise Evidence           October 2026
++
++
+    to separate these causes.  A profile whose mechanism can separate
+    them SHOULD say which it separates, because a relying party that must
+    act on the difference cannot infer it from the fact of absence.
+@@ -610,14 +648,6 @@
+    with no such basis may name a domain and mechanism under CMP-1 but
+    cannot establish completeness under CMP-2.  An independent basis is a
+    constraint on the record set that was not under the sole control of a
+-
+-
+-
+-He                         Expires 4 May 2027                  [Page 11]
+-
+-Internet-Draft         Verifier Exercise Evidence           October 2026
+-
+-
+    material party when the records were produced: an append-only log
+    whose inclusion is witnessed by parties not material to the claim; a
+    counterparty-held record that must reconcile with the disclosed set;
+@@ -636,6 +666,14 @@
+    has not been shown to bear on this result, and the completeness claim
+    remains unestablished.
+ 
++
++
++
++He                         Expires 4 May 2027                  [Page 12]
++
++Internet-Draft         Verifier Exercise Evidence           October 2026
++
++
+    The available exercise record MUST demonstrate, under the same check
+    revision and expectations stated in advance, both a result whose
+    completeness appraisal remains unestablished and one whose
+@@ -666,14 +704,6 @@
+    the completeness claim only when the deciding verifier appraises that
+    basis for this result.  The disclosed artifacts need not change.
+ 
+-
+-
+-
+-He                         Expires 4 May 2027                  [Page 12]
+-
+-Internet-Draft         Verifier Exercise Evidence           October 2026
+-
+-
+    These requirements apply to themselves.  A checker that classifies
+    checks under EXR-1 is itself a check, and a report that it satisfies
+    EXR-1 needs its own discriminating pair: a check that distinguishes
+@@ -686,6 +716,20 @@
+    protocol, the honesty of any party, or the security of any
+    deployment.
+ 
++
++
++
++
++
++
++
++
++
++He                         Expires 4 May 2027                  [Page 13]
++
++Internet-Draft         Verifier Exercise Evidence           October 2026
++
++
+ 11.  Scope Relative to Agent Protocol and Audit Work
+ 
+    The protocol-facing obligation in this document is conditional.
+@@ -722,14 +766,6 @@
+    the chain shows that no recorded receipt was removed but says nothing
+    about actions the signer declined to record, and that a log can be
+    truncated at its end without any presented record revealing it.
+-
+-
+-
+-He                         Expires 4 May 2027                  [Page 13]
+-
+-Internet-Draft         Verifier Exercise Evidence           October 2026
+-
+-
+    CMP-1 and CMP-2 treat the same limit from the verifier's side.  A
+    result relying on such a chain names its coverage domain and the
+    mechanism that would reveal an omission.  Where the signer is a
+@@ -740,6 +776,16 @@
+    The two documents are complementary: one specifies the record, and
+    this one specifies what a verifier reports about it.
+ 
++
++
++
++
++
++He                         Expires 4 May 2027                  [Page 14]
++
++Internet-Draft         Verifier Exercise Evidence           October 2026
++
++
+    [I-D.bu-agentproto-security-principal-binding] Section 14 already
+    requires that a row not be reported implemented merely because a
+    carrier is emitted or a positive exchange completes: the evidence
+@@ -766,26 +812,6 @@
+    row.  Independently checking one scoped observation falls short of
+    establishing completeness over a domain.
+ 
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-He                         Expires 4 May 2027                  [Page 14]
+-
+-Internet-Draft         Verifier Exercise Evidence           October 2026
+-
+-
+    That document's rules governing coverage denominators, and its
+    prohibition on relabelling a not-run scenario as not-applicable to
+    improve a denominator, are complementary and are deliberately not
+@@ -807,6 +833,15 @@
+    outcome is taken to establish a property the check was never shown
+    able to contradict.
+ 
++
++
++
++
++He                         Expires 4 May 2027                  [Page 15]
++
++Internet-Draft         Verifier Exercise Evidence           October 2026
++
++
+    [IA9-OVERLAY] argues that non-repudiation over a self-asserted
+    subject lacks a testable assertion about actor identity.  That is an
+    adjacent warning about the evidentiary force of a control.  EXR-1
+@@ -834,14 +869,6 @@
+    ensuring that subversion of a system's stated claims carries a high
+    risk of independent discovery, and specifies metadata by which an
+    evaluator assesses that property.  That is falsifiability of the
+-
+-
+-
+-He                         Expires 4 May 2027                  [Page 15]
+-
+-Internet-Draft         Verifier Exercise Evidence           October 2026
+-
+-
+    claims a system makes about itself.  The present document concerns a
+    different object: whether the check an evaluator applies has been
+    shown able to return its rejecting outcome at all.  The two compose.
+@@ -864,6 +891,13 @@
+    has been demonstrated, which is close to the question EXR-1 asks.
+    This document defines no mapping between the two vocabularies.
+ 
++
++
++He                         Expires 4 May 2027                  [Page 16]
++
++Internet-Draft         Verifier Exercise Evidence           October 2026
++
++
+    Software testing and model checking have long studied checks that
+    pass without being able to fail.  Mutation testing [DEMILLO1978]
+    seeds faults into a program and asks whether a test suite detects
+@@ -886,17 +920,17 @@
+    on these established ideas and applies them to the reporting of
+    verifier results in agent protocols.
+ 
+-
+-
+-
+-
+-
+-
+-
+-He                         Expires 4 May 2027                  [Page 16]
+-
+-Internet-Draft         Verifier Exercise Evidence           October 2026
+-
++   [I-D.khandelwal-bpm-agent-memory-integrity] defines a benchmarking
++   method for the integrity of AI agent memory at rest: whether a memory
++   subsystem detects that persisted memory has been altered, removed,
++   reordered, replayed, or forged at the storage layer.  That is a
++   different layer from the one treated here.  Storage integrity
++   concerns whether what was written stayed as written; the requirements
++   in this document concern whether a verifier result shows that its
++   rejecting or indeterminate paths were exercised and whether a
++   completeness claim names its coverage domain and the basis for
++   detecting omission.  A store that passes such integrity tests can
++   still hold results whose checks were never exercised.
+ 
+ 13.  Implementation Status
+ 
+@@ -912,6 +946,14 @@
+    shown a reference to be absent; only a completed negative lookup can
+    do that.  A root naming no reference produces no dereference verdict.
+    A separate mandatory-reference presence check may establish an
++
++
++
++He                         Expires 4 May 2027                  [Page 17]
++
++Internet-Draft         Verifier Exercise Evidence           October 2026
++
++
+    unsatisfied outcome from that absence, while an optional-reference
+    profile would not.  The report and policy layers carry these facts
+    into further dispositions; their labels do not map one-to-one onto
+@@ -946,14 +988,6 @@
+    declared minimum on that population.  A probe that cannot tell the
+    two populations apart is refused as unfalsifiable, and that refusal
+    is reported before any other verdict, on the stated grounds that if
+-
+-
+-
+-He                         Expires 4 May 2027                  [Page 17]
+-
+-Internet-Draft         Verifier Exercise Evidence           October 2026
+-
+-
+    the probe cannot fail the other result is meaningless in both
+    directions.  A probe that reports a constant is refused on a
+    population that genuinely has the property.  That code predates this
+@@ -966,6 +1000,16 @@
+    declaration MUST NOT be treated as a statement that no rejection or
+    neither path exists.
+ 
++
++
++
++
++
++He                         Expires 4 May 2027                  [Page 18]
++
++Internet-Draft         Verifier Exercise Evidence           October 2026
++
++
+    The original four vectors in Appendix A are published in executable
+    form at the pinned commit above, with a test suite of twenty-eight
+    cases.  Three of those vectors are fixtures constructed for this
+@@ -1005,7 +1049,19 @@
+ 
+ 
+ 
+-He                         Expires 4 May 2027                  [Page 18]
++
++
++
++
++
++
++
++
++
++
++
++
++He                         Expires 4 May 2027                  [Page 19]
+ 
+ Internet-Draft         Verifier Exercise Evidence           October 2026
+ 
+@@ -1061,7 +1117,7 @@
+ 
+ 
+ 
+-He                         Expires 4 May 2027                  [Page 19]
++He                         Expires 4 May 2027                  [Page 20]
+ 
+ Internet-Draft         Verifier Exercise Evidence           October 2026
+ 
+@@ -1117,7 +1173,7 @@
+ 
+ 
+ 
+-He                         Expires 4 May 2027                  [Page 20]
++He                         Expires 4 May 2027                  [Page 21]
+ 
+ Internet-Draft         Verifier Exercise Evidence           October 2026
+ 
+@@ -1173,7 +1229,7 @@
+ 
+ 
+ 
+-He                         Expires 4 May 2027                  [Page 21]
++He                         Expires 4 May 2027                  [Page 22]
+ 
+ Internet-Draft         Verifier Exercise Evidence           October 2026
+ 
+@@ -1229,7 +1285,7 @@
+ 
+ 
+ 
+-He                         Expires 4 May 2027                  [Page 22]
++He                         Expires 4 May 2027                  [Page 23]
+ 
+ Internet-Draft         Verifier Exercise Evidence           October 2026
+ 
+@@ -1277,19 +1333,32 @@
+               2026,
+               <https://github.com/Silentpartnercoding/minority-prophet>.
+ 
++   [ANTHROPIC-MODEL7]
++              Anthropic, "Alignment Risk Update, December 2026", 10
++              December 2026, <https://www.anthropic.com/dec-2026-
++              alignment-risk-update>.
+ 
+ 
+ 
+ 
+-
+-
+-
+-
+-He                         Expires 4 May 2027                  [Page 23]
++He                         Expires 4 May 2027                  [Page 24]
+ 
+ Internet-Draft         Verifier Exercise Evidence           October 2026
+ 
+ 
++   [OPENAI-EIM1]
++              OpenAI, "A Sonnet for Another Machine: A Report of
++              Surprising Agent Behavior in EIM-1", 23 December 2026,
++              <https://openai.com/index/surprising-agent-behavior-in-
++              eim1/>.
++
++   [I-D.khandelwal-bpm-agent-memory-integrity]
++              Khandelwal, Y., "A Benchmarking Method for the Integrity
++              of AI Agent Memory at Rest", Work in Progress, Internet-
++              Draft, draft-khandelwal-bpm-agent-memory-integrity-01, 6
++              December 2026, <https://datatracker.ietf.org/doc/draft-
++              khandelwal-bpm-agent-memory-integrity/>.
++
+ Appendix A.  Negative Vectors
+ 
+    These vectors are stated so that a reader can construct them
+@@ -1323,29 +1392,22 @@
+    Expected: the probe reports the same value on both populations and is
+    refused as unfalsifiable before any other verdict is reported.
+ 
+-A.3.  A Silent System Under a One-Sided Endpoint
+-
+-   Score three systems against one frozen fixture on an endpoint
+-   counting only incorrect confirmations, then on a two-sided endpoint
+-   adding a cost for indefinite non-confirmation.  Lower is better.
+-
+-
+-
+-
+-
+-
+-
+ 
+ 
+ 
+ 
+ 
+-
+-He                         Expires 4 May 2027                  [Page 24]
++He                         Expires 4 May 2027                  [Page 25]
+ 
+ Internet-Draft         Verifier Exercise Evidence           October 2026
+ 
+ 
++A.3.  A Silent System Under a One-Sided Endpoint
++
++   Score three systems against one frozen fixture on an endpoint
++   counting only incorrect confirmations, then on a two-sided endpoint
++   adding a cost for indefinite non-confirmation.  Lower is better.
++
+      +=========================+===========+============+===========+
+      | system                  | one-sided | delay cost | two-sided |
+      +=========================+===========+============+===========+
+@@ -1389,19 +1451,18 @@
+    token through two different rules.  Publish an exercise record
+    containing only the input identifiers and shared outcome token.
+ 
+-   Expected under EXR-1: the record does not establish which rule or
+-   condition fired for either input.  A conforming record identifies the
+-   governing rule or condition for each result even though the outcome
+-   token is unchanged.
+-
+ 
+ 
+-
+-He                         Expires 4 May 2027                  [Page 25]
++He                         Expires 4 May 2027                  [Page 26]
+ 
+ Internet-Draft         Verifier Exercise Evidence           October 2026
+ 
+ 
++   Expected under EXR-1: the record does not establish which rule or
++   condition fired for either input.  A conforming record identifies the
++   governing rule or condition for each result even though the outcome
++   token is unchanged.
++
+ A.6.  Path Shadowed by an Earlier Rule
+ 
+    Define a later rule that is evaluated only after an earlier rule
+@@ -1444,20 +1505,19 @@
+       direction of an outcome collapse and that the party presenting
+       evidence decides whether to trigger it.
+ 
+-   *  Removed the claim in Section 10 that the self-application regress
+-      terminates, and gave the reasoning for the claim in Section 14
+-      about unexercised checks.
+ 
+ 
+ 
+ 
+-
+-
+-He                         Expires 4 May 2027                  [Page 26]
++He                         Expires 4 May 2027                  [Page 27]
+ 
+ Internet-Draft         Verifier Exercise Evidence           October 2026
+ 
+ 
++   *  Removed the claim in Section 10 that the self-application regress
++      terminates, and gave the reasoning for the claim in Section 14
++      about unexercised checks.
++
+    *  Added a final paragraph to Section 5: the record must let a later
+       reader establish that stated expectations preceded the outcomes
+       they govern.
+@@ -1501,19 +1561,19 @@
+    *  Distinguished reachable-but-unexercised paths from paths made
+       unreachable by an earlier rule or structural precondition.
+ 
+-   *  Stated the conditional protocol-facing requirement separately from
+-      audit-record formats, corpus commitments, transports, and
+-      testbeds.
+-
+ 
+ 
+ 
+ 
+-He                         Expires 4 May 2027                  [Page 27]
++He                         Expires 4 May 2027                  [Page 28]
+ 
+ Internet-Draft         Verifier Exercise Evidence           October 2026
+ 
+ 
++   *  Stated the conditional protocol-facing requirement separately from
++      audit-record formats, corpus commitments, transports, and
++      testbeds.
++
+    *  Added bounded MolTrust and MUSUBI implementation evidence and its
+       limitations.
+ 
+@@ -1557,6 +1617,15 @@
+ 
+ Author's Address
+ 
++
++
++
++
++He                         Expires 4 May 2027                  [Page 29]
++
++Internet-Draft         Verifier Exercise Evidence           October 2026
++
++
+    James Siyuan He
+    Independent
+    Email: jsiyuanhe@gmail.com
+@@ -1565,4 +1634,47 @@
+ 
+ 
+ 
+-He                         Expires 4 May 2027                  [Page 28]
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++He                         Expires 4 May 2027                  [Page 30]

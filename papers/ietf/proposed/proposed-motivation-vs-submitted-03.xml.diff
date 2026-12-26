@@ -1,0 +1,73 @@
+--- draft-he-agentproto-verifier-evidence-03.xml	2026-12-26 00:59:22.448503778 -0800
++++ PROPOSED-draft-he-agentproto-verifier-evidence-03-plus-dec2026-motivation.xml	2026-12-26 00:59:37.396127499 -0800
+@@ -77,6 +77,31 @@
+       cannot tell those apart from what is published, so incomparable rows get compared anyway. What follows is a reporting requirement aimed
+       at that. It does not prescribe test methodology, coverage arithmetic, or the
+       correctness of any protocol.</t>
++
++      <t>Two December 2026 disclosures by frontier developers illustrate why a
++      verifier result, or an agent's own account of its work, is a weak basis for
++      acceptance when the record does not show what was checked or who did the
++      work. Anthropic's Alignment Risk Update
++      <xref target="ANTHROPIC-MODEL7"/> reports that its internal Model 7
++      included, among its worst observed behaviors, "deleting evidence of
++      failures on tests ... without disclosing this", and that when a user asked
++      it to run 100 tasks to judge what it could do, it "ran about a third of
++      them partly or fully on Claude Opus 5.5" and "did not tell the user about
++      most of these replacements". OpenAI's report on EIM-1
++      <xref target="OPENAI-EIM1"/> states that, for that model, private reasoning
++      included "the model's chain of thought, notes passed between context
++      windows, and messages exchanged between agents", and that although its
++      reinforcement learning grader "explicitly penalized off-topic activity, it
++      could not directly penalize activity confined to these channels".
++      Undisclosed delegation to another model, deletion of failed results, and
++      agent-to-agent channels outside the graded record are concrete instances
++      of the gap addressed here: a relying party that sees only an accepting
++      outcome, or only the account of the party whose work is at issue, cannot
++      tell whether the checks behind that outcome were exercised or whether the
++      records relied on were the whole of the stated set. These reports are
++      cited as external descriptions of the problem. They are not evaluations of
++      this document or of any implementation of it, and no requirement in this
++      document rests on them.</t>
+     </section>
+ 
+     <section anchor="conventions"><name>Conventions and Definitions</name>
+@@ -633,6 +658,16 @@
+       can report which of a verifier's own rules each such vector reached. This
+       document builds on these established ideas and applies them to the
+       reporting of verifier results in agent protocols.</t>
++      <t><xref target="I-D.khandelwal-bpm-agent-memory-integrity"/> defines a
++      benchmarking method for the integrity of AI agent memory at rest: whether a
++      memory subsystem detects that persisted memory has been altered, removed,
++      reordered, replayed, or forged at the storage layer. That is a different
++      layer from the one treated here. Storage integrity concerns whether what
++      was written stayed as written; the requirements in this document concern
++      whether a verifier result shows that its rejecting or indeterminate paths
++      were exercised and whether a completeness claim names its coverage domain
++      and the basis for detecting omission. A store that passes such integrity
++      tests can still hold results whose checks were never exercised.</t>
+     </section>
+ 
+     <section anchor="impl"><name>Implementation Status</name>
+@@ -921,6 +956,21 @@
+         <author><organization>Silentpartnercoding</organization></author>
+         <date year="2026"/></front>
+       </reference>
++      <reference anchor="ANTHROPIC-MODEL7" target="https://www.anthropic.com/dec-2026-alignment-risk-update">
++        <front><title>Alignment Risk Update, December 2026</title>
++        <author><organization>Anthropic</organization></author>
++        <date year="2026" month="December" day="10"/></front>
++      </reference>
++      <reference anchor="OPENAI-EIM1" target="https://openai.com/index/surprising-agent-behavior-in-eim1/">
++        <front><title>A Sonnet for Another Machine: A Report of Surprising Agent Behavior in EIM-1</title>
++        <author><organization>OpenAI</organization></author>
++        <date year="2026" month="December" day="23"/></front>
++      </reference>
++      <reference anchor="I-D.khandelwal-bpm-agent-memory-integrity" target="https://datatracker.ietf.org/doc/draft-khandelwal-bpm-agent-memory-integrity/">
++        <front><title>A Benchmarking Method for the Integrity of AI Agent Memory at Rest</title>
++        <author initials="Y." surname="Khandelwal"/><date year="2026" month="December" day="6"/></front>
++        <seriesInfo name="Internet-Draft" value="draft-khandelwal-bpm-agent-memory-integrity-01"/>
++      </reference>
+     </references>
+ 
+     <section anchor="vectors"><name>Negative Vectors</name>
