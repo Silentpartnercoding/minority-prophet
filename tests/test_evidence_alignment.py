@@ -112,7 +112,7 @@ class EvidenceAlignmentTests(unittest.TestCase):
 
         current_pointer = (ROOT / "papers/00-CURRENT-PAPER.md").read_text()
         papers_index = (ROOT / "papers/README.md").read_text()
-        self.assertIn("minority-prophet-v1.0.7.md", current_pointer)
+        self.assertIn("minority-prophet-v1.0.9.md", current_pointer)
         self.assertIn("minority-prophet-v1.0.7.md", papers_index)
 
         for stale in (
