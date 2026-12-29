@@ -60,3 +60,12 @@ now pins it so the prose and the numbers cannot drift apart again.
   the draft.
 - No independent party has run any of this. There is no interoperability claim
   and no second implementation.
+
+## Vectors for -04
+
+The illustrative vectors for Appendix A.7–A.10 and Section 6 of
+`draft-he-agentproto-verifier-evidence-04` are in `vectors_04.py`.
+Run `python3 research/verifier-evidence/vectors_04.py` to write
+`results-04.json`, and `python3 -m unittest tests.test_verifier_evidence_04`
+to run their tests. The integrity markers in these fixtures are test digests,
+not cryptographic signatures.
