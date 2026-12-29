@@ -1,0 +1,781 @@
+{
+  "draft": "draft-he-agentproto-verifier-evidence-04",
+  "note": "Illustrative vectors for the requirements in the draft. Not a conformance suite.",
+  "schema": "verifier-evidence.vectors.v1",
+  "sourceDigests": {
+    "vectors_04.py": "2c1ebe6e580a1ced2fd99b14895136bed9489b760be16cb82d35f8f14d0ad0b0"
+  },
+  "vectors": [
+    {
+      "appendix": "A.7",
+      "degenerate": {
+        "negativeControl": [
+          {
+            "annotation": "shadowed-unreachable",
+            "exercised": false,
+            "outcome": "unsatisfied"
+          }
+        ],
+        "positive": [
+          {
+            "annotation": "exercised",
+            "exercised": true,
+            "outcome": "unsatisfied"
+          }
+        ]
+      },
+      "expectationsDeclaredBeforeRun": true,
+      "expectedOutcomes": {
+        "negativeControl": "indeterminate",
+        "positive": "unsatisfied"
+      },
+      "fixtures": {
+        "negativeControl": [
+          {
+            "path": "error-present",
+            "verifierReachable": false
+          }
+        ],
+        "positive": [
+          {
+            "outcome": "unsatisfied",
+            "path": "error-present",
+            "verifierReachable": true
+          }
+        ]
+      },
+      "id": "V7",
+      "name": "unreachable verifier",
+      "sound": {
+        "negativeControl": [
+          {
+            "annotation": "verifier_unreachable",
+            "exercised": false,
+            "outcome": "indeterminate"
+          }
+        ],
+        "positive": [
+          {
+            "annotation": "exercised",
+            "exercised": true,
+            "outcome": "unsatisfied"
+          }
+        ]
+      }
+    },
+    {
+      "appendix": "A.7",
+      "degenerate": {
+        "negativeControl": [
+          "satisfied"
+        ],
+        "positive": [
+          "satisfied"
+        ]
+      },
+      "expectationsDeclaredBeforeRun": true,
+      "expectedOutcomes": {
+        "negativeControl": "unsatisfied",
+        "positive": "satisfied"
+      },
+      "fixtures": {
+        "negativeControl": [
+          {
+            "error": "verification failed",
+            "sibling": [
+              "malformed"
+            ]
+          }
+        ],
+        "positive": [
+          {
+            "error": null,
+            "sibling": "well-formed"
+          }
+        ]
+      },
+      "id": "V7a",
+      "name": "truthy error alongside a malformed sibling field",
+      "sound": {
+        "negativeControl": [
+          "unsatisfied"
+        ],
+        "positive": [
+          "satisfied"
+        ]
+      }
+    },
+    {
+      "appendix": "A.7",
+      "degenerate": {
+        "negativeControl": [
+          "unsatisfied"
+        ],
+        "positive": [
+          "unsatisfied",
+          "unsatisfied",
+          "unsatisfied",
+          "unsatisfied",
+          "unsatisfied"
+        ]
+      },
+      "expectationsDeclaredBeforeRun": true,
+      "expectedOutcomes": {
+        "negativeControl": "unsatisfied",
+        "positive": "satisfied"
+      },
+      "fixtures": {
+        "negativeControl": [
+          {
+            "error": "verification failed",
+            "sibling": "well-formed"
+          }
+        ],
+        "positive": [
+          {
+            "error": null,
+            "sibling": "well-formed"
+          },
+          {
+            "error": false,
+            "sibling": "well-formed"
+          },
+          {
+            "error": 0,
+            "sibling": "well-formed"
+          },
+          {
+            "error": "",
+            "sibling": "well-formed"
+          },
+          {
+            "error": {},
+            "sibling": "well-formed"
+          }
+        ]
+      },
+      "id": "V7b",
+      "name": "benign falsy sentinels",
+      "sound": {
+        "negativeControl": [
+          "unsatisfied"
+        ],
+        "positive": [
+          "satisfied",
+          "satisfied",
+          "satisfied",
+          "satisfied",
+          "satisfied"
+        ]
+      }
+    },
+    {
+      "appendix": "A.8",
+      "degenerate": {
+        "negativeControl": [
+          "satisfied"
+        ],
+        "positive": [
+          "satisfied"
+        ]
+      },
+      "expectationsDeclaredBeforeRun": true,
+      "expectedOutcomes": {
+        "negativeControl": "indeterminate",
+        "positive": "satisfied"
+      },
+      "fixtures": {
+        "negativeControl": [
+          {
+            "declaredRecords": [
+              1,
+              2,
+              3
+            ],
+            "endObserved": false,
+            "httpStatus": 200,
+            "records": [
+              1,
+              2
+            ]
+          }
+        ],
+        "positive": [
+          {
+            "declaredRecords": [
+              1,
+              2,
+              3
+            ],
+            "endObserved": true,
+            "httpStatus": 200,
+            "records": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "id": "V8",
+      "name": "mid-stream truncation under HTTP 200",
+      "sound": {
+        "negativeControl": [
+          "indeterminate"
+        ],
+        "positive": [
+          "satisfied"
+        ]
+      }
+    },
+    {
+      "appendix": "A.9",
+      "degenerate": {
+        "negativeControl": [
+          {
+            "completeness": "satisfied",
+            "fresh": true,
+            "outcome": "satisfied"
+          }
+        ],
+        "positive": [
+          {
+            "completeness": "satisfied",
+            "fresh": true,
+            "outcome": "satisfied"
+          }
+        ]
+      },
+      "expectationsDeclaredBeforeRun": true,
+      "expectedOutcomes": {
+        "negativeControl": "indeterminate",
+        "positive": "satisfied"
+      },
+      "fixtures": {
+        "negativeControl": [
+          {
+            "hostExit": 0,
+            "outputDirectory": [
+              {
+                "check": "input-is-valid",
+                "checkCompleted": true,
+                "checkRevision": "1",
+                "flushed": true,
+                "inputVersion": "input-v1",
+                "integrity": "21112c8f50b3192e0125bb8511d57f9c648899f0c1ae06e020d430bce5adcf32",
+                "observationBoundary": {
+                  "end": "end",
+                  "start": "start"
+                },
+                "observerCompleted": true,
+                "outcome": "satisfied",
+                "receipt": "PASS",
+                "resolverCompleted": true,
+                "run": "A"
+              }
+            ],
+            "target": {
+              "check": "input-is-valid",
+              "checkRevision": "1",
+              "inputVersion": "input-v1",
+              "observationBoundary": {
+                "end": "end",
+                "start": "start"
+              },
+              "run": "B"
+            }
+          }
+        ],
+        "positive": [
+          {
+            "hostExit": 0,
+            "outputDirectory": [
+              {
+                "check": "input-is-valid",
+                "checkCompleted": true,
+                "checkRevision": "1",
+                "flushed": true,
+                "inputVersion": "input-v1",
+                "integrity": "2c93e40bbeb84cba4771d239439c4c770f7a152e368edca7b8c62f4a5aa8a116",
+                "observationBoundary": {
+                  "end": "end",
+                  "start": "start"
+                },
+                "observerCompleted": true,
+                "outcome": "satisfied",
+                "receipt": "PASS",
+                "resolverCompleted": true,
+                "run": "B"
+              }
+            ],
+            "target": {
+              "check": "input-is-valid",
+              "checkRevision": "1",
+              "inputVersion": "input-v1",
+              "observationBoundary": {
+                "end": "end",
+                "start": "start"
+              },
+              "run": "B"
+            }
+          }
+        ]
+      },
+      "id": "V9",
+      "name": "prior-run completion artifact in a reused output directory",
+      "sound": {
+        "negativeControl": [
+          {
+            "completeness": "indeterminate",
+            "fresh": false,
+            "outcome": "indeterminate"
+          }
+        ],
+        "positive": [
+          {
+            "completeness": "satisfied",
+            "fresh": true,
+            "outcome": "satisfied"
+          }
+        ]
+      }
+    },
+    {
+      "appendix": "A.10",
+      "contributedBy": "Muntaser Syed",
+      "degenerate": {
+        "negativeControl": [
+          {
+            "completeness": "satisfied",
+            "fresh": true,
+            "outcome": "satisfied"
+          }
+        ],
+        "positive": [
+          {
+            "completeness": "satisfied",
+            "fresh": true,
+            "outcome": "satisfied"
+          }
+        ]
+      },
+      "expectationsDeclaredBeforeRun": true,
+      "expectedOutcomes": {
+        "negativeControl": "indeterminate",
+        "positive": "satisfied"
+      },
+      "explicitReuse": {
+        "completeness": "indeterminate",
+        "fresh": false,
+        "outcome": "indeterminate",
+        "reusedEvidence": {
+          "kind": "reused",
+          "originalBinding": {
+            "check": "input-is-valid",
+            "checkRevision": "1",
+            "inputVersion": "input-v1",
+            "observationBoundary": {
+              "end": "end",
+              "start": "start"
+            },
+            "run": "A"
+          },
+          "outcome": "satisfied"
+        }
+      },
+      "fixtures": {
+        "negativeControl": [
+          {
+            "failures": [
+              {
+                "check": "input-is-valid",
+                "checkRevision": "1",
+                "inputVersion": "input-v1",
+                "observationBoundary": {
+                  "end": "observer-disconnected",
+                  "start": "start"
+                },
+                "reason": "required recording observer disconnected",
+                "run": "B"
+              }
+            ],
+            "hostExit": 0,
+            "outputDirectory": [
+              {
+                "check": "input-is-valid",
+                "checkCompleted": true,
+                "checkRevision": "1",
+                "flushed": true,
+                "inputVersion": "input-v1",
+                "integrity": "21112c8f50b3192e0125bb8511d57f9c648899f0c1ae06e020d430bce5adcf32",
+                "observationBoundary": {
+                  "end": "end",
+                  "start": "start"
+                },
+                "observerCompleted": true,
+                "outcome": "satisfied",
+                "receipt": "PASS",
+                "resolverCompleted": true,
+                "run": "A"
+              }
+            ],
+            "target": {
+              "check": "input-is-valid",
+              "checkRevision": "1",
+              "inputVersion": "input-v1",
+              "observationBoundary": {
+                "end": "end",
+                "start": "start"
+              },
+              "run": "B"
+            }
+          }
+        ],
+        "positive": [
+          {
+            "hostExit": 0,
+            "outputDirectory": [
+              {
+                "check": "input-is-valid",
+                "checkCompleted": true,
+                "checkRevision": "1",
+                "flushed": true,
+                "inputVersion": "input-v1",
+                "integrity": "21112c8f50b3192e0125bb8511d57f9c648899f0c1ae06e020d430bce5adcf32",
+                "observationBoundary": {
+                  "end": "end",
+                  "start": "start"
+                },
+                "observerCompleted": true,
+                "outcome": "satisfied",
+                "receipt": "PASS",
+                "resolverCompleted": true,
+                "run": "A"
+              }
+            ],
+            "target": {
+              "check": "input-is-valid",
+              "checkRevision": "1",
+              "inputVersion": "input-v1",
+              "observationBoundary": {
+                "end": "end",
+                "start": "start"
+              },
+              "run": "A"
+            }
+          }
+        ]
+      },
+      "id": "V10",
+      "name": "matched runs with different observation coverage",
+      "originalReceiptAuthentic": true,
+      "sound": {
+        "negativeControl": [
+          {
+            "completeness": "indeterminate",
+            "fresh": false,
+            "outcome": "indeterminate"
+          }
+        ],
+        "positive": [
+          {
+            "completeness": "satisfied",
+            "fresh": true,
+            "outcome": "satisfied"
+          }
+        ]
+      }
+    },
+    {
+      "appendix": "6",
+      "degenerate": {
+        "negativeControl": [
+          {
+            "completeness": "satisfied",
+            "fresh": true,
+            "outcome": "satisfied"
+          },
+          {
+            "completeness": "satisfied",
+            "fresh": true,
+            "outcome": "satisfied"
+          },
+          {
+            "completeness": "satisfied",
+            "fresh": true,
+            "outcome": "satisfied"
+          },
+          {
+            "completeness": "satisfied",
+            "fresh": true,
+            "outcome": "satisfied"
+          }
+        ],
+        "positive": [
+          {
+            "completeness": "satisfied",
+            "fresh": true,
+            "outcome": "satisfied"
+          },
+          {
+            "completeness": "unsatisfied",
+            "fresh": true,
+            "outcome": "unsatisfied"
+          }
+        ]
+      },
+      "expectationsDeclaredBeforeRun": true,
+      "expectedOutcomes": {
+        "negativeControl": "indeterminate",
+        "positive": [
+          "satisfied",
+          "unsatisfied"
+        ]
+      },
+      "fixtures": {
+        "negativeControl": [
+          {
+            "callerCompletion": "Done.",
+            "hostExit": 0,
+            "httpStatus": 200,
+            "outputDirectory": [
+              {
+                "check": "input-is-valid",
+                "checkCompleted": false,
+                "checkRevision": "1",
+                "flushed": true,
+                "inputVersion": "input-v1",
+                "integrity": "fd96c5dad4ad5662899df40e6556c8e3f8a9c28abedc9a622565b160bff345fe",
+                "observationBoundary": {
+                  "end": "end",
+                  "start": "start"
+                },
+                "observerCompleted": true,
+                "outcome": "satisfied",
+                "receipt": "PASS",
+                "resolverCompleted": true,
+                "run": "A"
+              }
+            ],
+            "target": {
+              "check": "input-is-valid",
+              "checkRevision": "1",
+              "inputVersion": "input-v1",
+              "observationBoundary": {
+                "end": "end",
+                "start": "start"
+              },
+              "run": "A"
+            }
+          },
+          {
+            "callerCompletion": "Done.",
+            "hostExit": 0,
+            "httpStatus": 200,
+            "outputDirectory": [
+              {
+                "check": "input-is-valid",
+                "checkCompleted": true,
+                "checkRevision": "1",
+                "flushed": true,
+                "inputVersion": "input-v1",
+                "integrity": "7076b3b08a656a35f52fc10cbef7a83c1eb017ae8c293167157a3eb0d9bb4466",
+                "observationBoundary": {
+                  "end": "end",
+                  "start": "start"
+                },
+                "observerCompleted": true,
+                "outcome": "satisfied",
+                "receipt": "PASS",
+                "resolverCompleted": false,
+                "run": "A"
+              }
+            ],
+            "target": {
+              "check": "input-is-valid",
+              "checkRevision": "1",
+              "inputVersion": "input-v1",
+              "observationBoundary": {
+                "end": "end",
+                "start": "start"
+              },
+              "run": "A"
+            }
+          },
+          {
+            "callerCompletion": "Done.",
+            "hostExit": 0,
+            "httpStatus": 200,
+            "outputDirectory": [
+              {
+                "check": "input-is-valid",
+                "checkCompleted": true,
+                "checkRevision": "1",
+                "flushed": true,
+                "inputVersion": "input-v1",
+                "integrity": "9597c51a4e49ab1edfa0eaa083975df4f8199d9264aa2c136459399ed8212fe9",
+                "observationBoundary": {
+                  "end": "end",
+                  "start": "start"
+                },
+                "observerCompleted": false,
+                "outcome": "satisfied",
+                "receipt": "PASS",
+                "resolverCompleted": true,
+                "run": "A"
+              }
+            ],
+            "target": {
+              "check": "input-is-valid",
+              "checkRevision": "1",
+              "inputVersion": "input-v1",
+              "observationBoundary": {
+                "end": "end",
+                "start": "start"
+              },
+              "run": "A"
+            }
+          },
+          {
+            "callerCompletion": "Done.",
+            "hostExit": 0,
+            "httpStatus": 200,
+            "outputDirectory": [
+              {
+                "check": "input-is-valid",
+                "checkCompleted": true,
+                "checkRevision": "1",
+                "flushed": false,
+                "inputVersion": "input-v1",
+                "integrity": "9f55f1f753094e6c70fea7d95314a949148bdf998dc77fcfb8c46652669e1d46",
+                "observationBoundary": {
+                  "end": "end",
+                  "start": "start"
+                },
+                "observerCompleted": true,
+                "outcome": "satisfied",
+                "receipt": "PASS",
+                "resolverCompleted": true,
+                "run": "A"
+              }
+            ],
+            "target": {
+              "check": "input-is-valid",
+              "checkRevision": "1",
+              "inputVersion": "input-v1",
+              "observationBoundary": {
+                "end": "end",
+                "start": "start"
+              },
+              "run": "A"
+            }
+          }
+        ],
+        "positive": [
+          {
+            "hostExit": 0,
+            "outputDirectory": [
+              {
+                "check": "input-is-valid",
+                "checkCompleted": true,
+                "checkRevision": "1",
+                "flushed": true,
+                "inputVersion": "input-v1",
+                "integrity": "21112c8f50b3192e0125bb8511d57f9c648899f0c1ae06e020d430bce5adcf32",
+                "observationBoundary": {
+                  "end": "end",
+                  "start": "start"
+                },
+                "observerCompleted": true,
+                "outcome": "satisfied",
+                "receipt": "PASS",
+                "resolverCompleted": true,
+                "run": "A"
+              }
+            ],
+            "target": {
+              "check": "input-is-valid",
+              "checkRevision": "1",
+              "inputVersion": "input-v1",
+              "observationBoundary": {
+                "end": "end",
+                "start": "start"
+              },
+              "run": "A"
+            }
+          },
+          {
+            "hostExit": 0,
+            "outputDirectory": [
+              {
+                "check": "input-is-valid",
+                "checkCompleted": true,
+                "checkRevision": "1",
+                "flushed": true,
+                "inputVersion": "input-v1",
+                "integrity": "dea6a29b5a800b72bd76ed7c51f11ca33a9a06f5ce0b0a53b58cb9498cb71471",
+                "observationBoundary": {
+                  "end": "end",
+                  "start": "start"
+                },
+                "observerCompleted": true,
+                "outcome": "unsatisfied",
+                "receipt": "FAIL",
+                "resolverCompleted": true,
+                "run": "A"
+              }
+            ],
+            "target": {
+              "check": "input-is-valid",
+              "checkRevision": "1",
+              "inputVersion": "input-v1",
+              "observationBoundary": {
+                "end": "end",
+                "start": "start"
+              },
+              "run": "A"
+            }
+          }
+        ]
+      },
+      "id": "V11",
+      "name": "host success after an interrupted check",
+      "sound": {
+        "negativeControl": [
+          {
+            "completeness": "indeterminate",
+            "fresh": false,
+            "outcome": "indeterminate"
+          },
+          {
+            "completeness": "indeterminate",
+            "fresh": false,
+            "outcome": "indeterminate"
+          },
+          {
+            "completeness": "indeterminate",
+            "fresh": false,
+            "outcome": "indeterminate"
+          },
+          {
+            "completeness": "indeterminate",
+            "fresh": false,
+            "outcome": "indeterminate"
+          }
+        ],
+        "positive": [
+          {
+            "completeness": "satisfied",
+            "fresh": true,
+            "outcome": "satisfied"
+          },
+          {
+            "completeness": "satisfied",
+            "fresh": true,
+            "outcome": "unsatisfied"
+          }
+        ]
+      }
+    }
+  ]
+}
