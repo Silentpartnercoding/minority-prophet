@@ -20,7 +20,7 @@ PASS: 3 citations resolve to 1 declared root (constructed fixture)
 PASS: bounded immunity checks and negative controls (6 checks)
 ```
 
-[Paper PDF v1.2.0](output/pdf/minority-prophet-peer-review-v1.2.0.pdf) ·
+[Archived paper PDF v1.2.0](https://github.com/Silentpartnercoding/minority-prophet/releases/download/paper-v1.2.0/minority-prophet-peer-review-v1.2.0.pdf) ·
 [Formal proof and assumptions](formal/PROOFS.md) ·
 [Exact check and failure conditions](docs/CHECK.md) ·
 [Report a reproduction](REPRODUCTIONS.md)
