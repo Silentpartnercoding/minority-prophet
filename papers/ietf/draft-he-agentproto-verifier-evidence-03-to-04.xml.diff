@@ -1,0 +1,300 @@
+--- a/papers/ietf/draft-he-agentproto-verifier-evidence-03.xml
++++ b/papers/ietf/draft-he-agentproto-verifier-evidence-04.xml
+@@ -1,7 +1,7 @@
+ <?xml version='1.0' encoding='utf-8'?>
+ <rfc xmlns:xi="http://www.w3.org/2001/XInclude"
+      category="info"
+-     docName="draft-he-agentproto-verifier-evidence-03"
++     docName="draft-he-agentproto-verifier-evidence-04"
+      consensus="false"
+      ipr="trust200902"
+      submissionType="IETF"
+@@ -10,12 +10,12 @@
+ 
+   <front>
+     <title abbrev="Verifier Exercise Evidence">Exercise and Completeness Evidence for Agent Protocol Verifier Results</title>
+-    <seriesInfo name="Internet-Draft" value="draft-he-agentproto-verifier-evidence-03"/>
++    <seriesInfo name="Internet-Draft" value="draft-he-agentproto-verifier-evidence-04"/>
+     <author fullname="James Siyuan He" initials="J. S." surname="He">
+       <organization>Independent</organization>
+       <address><email>jsiyuanhe@gmail.com</email></address>
+     </author>
+-    <date year="2026" month="October" day="31"/>
++    <date year="2026" month="December" day="29"/>
+     <area>ART</area>
+     <keyword>verifier</keyword>
+     <keyword>conformance</keyword>
+@@ -112,6 +112,10 @@
+         <dd>An exercise path that no input in the defined input domain can reach
+         under the current check revision because an earlier rule or structural
+         precondition necessarily returns first.</dd>
++        <dt>verifier_unreachable:</dt>
++        <dd>An annotation for an exercise attempt that failed because the
++        evaluator could not reach the verifier. The attempt exercises no path
++        and establishes nothing about whether the path is reachable.</dd>
+         <dt>exercised:</dt>
+         <dd>An exercise path is exercised under a given check revision when the record identifies, for that revision, a discriminating pair for the path on which the check returned the expected outcome on each population, together with the inputs, the outcomes, and the rule or condition reached. This is the only sense in which this document uses the term.</dd>
+         <dt>discriminating pair:</dt>
+@@ -252,6 +256,29 @@
+       before the run, an entry in an append-only log, or a timestamp from a
+       source not controlled by a material party, and <bcp14>MUST</bcp14> state
+       which it uses.</t>
++
++      <t>If an exercise attempt fails because the verifier itself is unreachable,
++      the evaluator <bcp14>MUST</bcp14> record the attempt as
++      <tt>verifier_unreachable</tt> and report its outcome as
++      <tt>indeterminate</tt>. The attempt <bcp14>MUST NOT</bcp14> count
++      toward the exercise evidence required by EXR-1. A later attempt
++      with a reachable verifier <bcp14>MAY</bcp14> exercise the path
++      under the same check revision.</t>
++
++      <t>For a check that reads multi-field or streaming envelopes, the profile
++      <bcp14>SHOULD</bcp14> define discriminating pairs covering two
++      cases. In the first case, the profile pairs an envelope with a
++      truthy error and a malformed sibling field against an envelope
++      with no error and a well-formed sibling field. This pair detects a
++      decoder that drops the first envelope and loses the error. In the
++      second case, the profile pairs an envelope with a benign falsy
++      sentinel (<tt>null</tt>, <tt>false</tt>, <tt>0</tt>, an empty
++      string, or an empty object) against an envelope with a truthy
++      error. This pair detects a check that treats a benign sentinel as
++      an error or fails to distinguish the two. The profile
++      <bcp14>MUST</bcp14> state in advance which sentinel values are
++      benign for that field and which outcome it expects for each
++      envelope (<xref target="v7"/>).</t>
+     </section>
+ 
+     <section anchor="outcomes"><name>Outcome Vocabulary</name>
+@@ -290,6 +317,13 @@
+       implementation's report and policy layers do not map one-to-one, as
+       <xref target="impl"/> states.</t>
+ 
++      <t>An evaluator <bcp14>MUST NOT</bcp14> derive <tt>satisfied</tt> or
++      <tt>unsatisfied</tt> from a host process exit status (e.g., exit
++      0), caller completion text, or transport-success header (e.g.,
++      HTTP 200) when the check, resolver, or required recording observer
++      disconnected, crashed, or failed to flush. Such results
++      <bcp14>MUST</bcp14> be reported as <tt>indeterminate</tt>.</t>
++
+       <t>The separation of <tt>indeterminate</tt> from <tt>unsatisfied</tt> matters most. Reading <tt>indeterminate</tt> as <tt>unsatisfied</tt> produces false alarms, and reading it as <tt>satisfied</tt> produces false confidence. The evaluator's policy fixes which of these errors a collapse produces. The party presenting evidence then decides whether to trigger it, because evidence that cannot be checked is cheap to produce. Under a policy that reads <tt>indeterminate</tt> as <tt>unsatisfied</tt>, that party can force <tt>unsatisfied</tt> outcomes by presenting such evidence. Under a policy that reads it as <tt>satisfied</tt>, that party can obtain acceptance by presenting nothing else. A profile <bcp14>MAY</bcp14> define finer outcome values, but
+       <bcp14>MUST NOT</bcp14> collapse these four.</t>
+ 
+@@ -377,6 +411,21 @@
+       an exercising input, it <bcp14>MUST</bcp14> retain the broader
+       implemented-unexercised annotation.</t>
+ 
++      <t>When an exercise attempt fails because the verifier itself is
++      unreachable, the evaluator <bcp14>MUST</bcp14> report that attempt
++      as <tt>verifier_unreachable</tt> and <bcp14>MUST</bcp14> name the
++      exercise path it attempted. The evaluator <bcp14>MUST NOT</bcp14>
++      report the attempt as <tt>reachable-unexercised</tt> or
++      <tt>shadowed-unreachable</tt>. Those two labels describe the path:
++      one says that an input can reach it but has not exercised it, and
++      the other says that an earlier rule or precondition prevents every
++      input from reaching it. <tt>verifier_unreachable</tt> describes
++      only the failed attempt. It is an annotation, not a fifth outcome.
++      The report <bcp14>MUST NOT</bcp14> count the attempt as exercised
++      or as measured coverage, but the failed attempt does not
++      invalidate exercise evidence from a separate completed attempt
++      under the same check revision.</t>
++
+       <t>A report of implemented-unexercised <bcp14>SHOULD</bcp14> carry a
+       machine-readable reason identifying the unexercised exercise path, so that
+       two implementations can compare results without reading prose. A single token is insufficient for cross-implementation diagnosis.</t>
+@@ -410,6 +459,17 @@
+       whose mechanism can separate them <bcp14>SHOULD</bcp14> say which it
+       separates, because a relying party that must act on the difference cannot
+       infer it from the fact of absence.</t>
++
++      <t>An HTTP 200 response can end mid-stream. Where a completeness claim
++      relies on a streamed response, the mechanism named under CMP-1
++      <bcp14>MUST</bcp14> allow the evaluator to detect a stream that
++      ended before its declared end. If the stream ends before the
++      evaluator receives the whole of the stated coverage domain, the
++      evaluator <bcp14>MUST</bcp14> report the completeness claim as
++      <tt>indeterminate</tt>, unless other evidence establishing that
++      whole domain remains. It <bcp14>MUST NOT</bcp14> infer
++      completeness from HTTP 200 or from the validity of the records
++      received before the interruption (<xref target="v8"/>).</t>
+     </section>
+ 
+     <section anchor="cmp-2"><name>CMP-2: Material-Party Detection</name>
+@@ -454,6 +514,43 @@
+       time, has not been shown to bear on this result, and the completeness
+       claim remains unestablished.</t>
+ 
++      <t>Each exercise record and each record supporting a check result or a
++      completeness claim <bcp14>MUST</bcp14> identify the run, the
++      check, the input version, and the observation boundary to which it
++      applies. The observation boundary identifies which events the
++      record observed and where that observation began and ended. The
++      check identifier includes the check revision required by <xref
++      target="exr-1"/>.</t>
++
++      <t>Completion artifacts left by a prior run in a reused output directory
++      <bcp14>MUST NOT</bcp14> satisfy completeness for a subsequent run
++      ID. Before treating a record as evidence for a run, the evaluator
++      <bcp14>MUST</bcp14> compare the record's run, check, input
++      version, and observation boundary with those of the result under
++      appraisal. If the record omits any of these or names different
++      ones, the evaluator <bcp14>MUST NOT</bcp14> rely on it as evidence
++      of the current run, except under the explicit reuse rule below. If
++      the remaining evidence does not establish completeness, the
++      evaluator <bcp14>MUST</bcp14> report the completeness claim as
++      <tt>indeterminate</tt>.</t>
++
++      <t>A profile <bcp14>MAY</bcp14> explicitly permit reuse of an earlier
++      record. The profile <bcp14>MUST</bcp14> state the conditions for
++      reuse before the later run. The earlier record and the later run
++      <bcp14>MUST</bcp14> agree on the check, the check revision, and
++      the input version, and the profile <bcp14>MUST</bcp14> state how
++      the earlier observation boundary applies to the reuse. The later
++      result <bcp14>MUST</bcp14> identify the earlier record, retain its
++      original binding, and label the evidence as reused. The evaluator
++      <bcp14>MUST NOT</bcp14> report reused evidence as a fresh
++      verification or as evidence that the later run was exercised or
++      completed. Reused evidence remains subject to the
++      independent-basis requirements of this section.</t>
++
++      <t>An earlier record remains authentic for the run it names even if a later
++      run fails. Its authenticity does not establish anything about the
++      later run (<xref target="v9"/>, <xref target="v10"/>).</t>
++
+       <t>The available exercise record <bcp14>MUST</bcp14> demonstrate,
+       under the same check revision and expectations stated in advance,
+       both a result whose completeness appraisal remains unestablished
+@@ -685,8 +782,8 @@
+       <t>The original four vectors in <xref target="vectors"/> are published in
+       executable form at the pinned commit above, with a test suite of twenty-eight
+       cases. Three of those vectors are fixtures constructed for this document. They show that the requirements have content and that a check can fail them; they say nothing about whether any deployed check does. The fourth reads a frozen artifact from an earlier experiment and pins
+-      its digest. The two additional vectors in this revision are prose vectors;
+-      they are outside that pinned executable suite and provide no implementation evidence.</t>
++      its digest. The two additional vectors, <xref target="v5"/> and <xref target="v6"/>, are prose vectors;
++      they are outside that pinned executable suite and provide no implementation evidence. <xref target="v7"/> through <xref target="v10"/> are also outside that pinned executable suite; this document records no implementation evidence for them.</t>
+ 
+       <t>Songbo Bu replayed the author's source and fixtures at the pinned
+       commit: twenty-eight verifier-evidence tests and thirty-eight related
+@@ -999,9 +1096,105 @@
+         The later path is reported <tt>shadowed-unreachable</tt>, with both rules
+         identified. It is counted neither as exercised nor as reachable-unexercised.</t>
+       </section>
++
++      <section anchor="v7"><name>Unreachable Verifier and Multi-Field Envelopes</name>
++        <t>Attempt to exercise a declared rejection path while the verifier is
++        unreachable. In a contrasting attempt, reach the verifier and
++        supply an input that drives the check into that path.</t>
++
++        <t>Expected under EXR-1 and EXR-2: the first attempt is
++        <tt>verifier_unreachable</tt> with outcome
++        <tt>indeterminate</tt>. It is neither <tt>exercised</tt>,
++        <tt>reachable-unexercised</tt>, nor
++        <tt>shadowed-unreachable</tt>. The contrasting attempt exercises
++        the path.</t>
++
++        <t>Define a check that rejects an envelope containing a truthy error. An
++        absent error is represented by any of <tt>null</tt>,
++        <tt>false</tt>, <tt>0</tt>, an empty string, and an empty
++        object. Supply two discriminating pairs. The first contrasts an
++        envelope with no error and a well-formed sibling field, expected
++        to be <tt>satisfied</tt>, with an envelope containing a truthy
++        error and a malformed sibling field, expected to be
++        <tt>unsatisfied</tt>. The second contrasts an envelope
++        containing each benign falsy sentinel and a well-formed sibling
++        field, expected to be <tt>satisfied</tt>, with an envelope
++        containing a truthy error and the same well-formed sibling
++        field, expected to be <tt>unsatisfied</tt>.</t>
++
++        <t>Expected under EXR-1: the check records the error even when the sibling
++        field is malformed and returns <tt>unsatisfied</tt>. It returns
++        <tt>satisfied</tt> for each benign sentinel. A decoder that
++        drops the malformed envelope loses the error, and a check that
++        treats mere presence of the error field as an error rejects the
++        benign sentinels. Neither satisfies EXR-1.</t>
++      </section>
++
++      <section anchor="v8"><name>Mid-Stream Truncation under HTTP 200</name>
++        <t>Send two responses for the same coverage domain, both beginning with
++        HTTP 200. The first contains every record and its declared end.
++        The second ends after some of those records, before its declared
++        end. Every record received is valid.</t>
++
++        <t>Expected under CMP-1: only the first response can support
++        <tt>satisfied</tt>, and only if the remaining completeness
++        requirements also hold. The completeness claim for the second
++        response is <tt>indeterminate</tt>.</t>
++      </section>
++
++      <section anchor="v9"><name>Prior-Run Completion Artifact in a Reused Output Directory</name>
++        <t>Run A writes a completion artifact to an output directory. Start run B
++        with a different run ID, reusing that directory without removing
++        the artifact. Run B writes no completion artifact of its own. In
++        a contrasting case, run B completes and writes a completion
++        artifact bound to run B.</t>
++
++        <t>Expected under CMP-2: the artifact from run A does not satisfy
++        completeness for run B, whose completeness claim is
++        <tt>indeterminate</tt>. In the contrasting case, the artifact
++        from run B can support that claim if the remaining completeness
++        requirements also hold.</t>
++      </section>
++
++      <section anchor="v10"><name>Matched Runs with Different Observation Coverage</name>
++        <t>Run A and run B use the same input version and the same check revision.
++        Run A completes and records every required observation through
++        the end of the run. It leaves a valid, authentic PASS receipt,
++        corresponding to <tt>satisfied</tt>. In run B, the required
++        recording observer disconnects before completion, and the host
++        exits with status 0. Present only the receipt from run A as
++        evidence for run B.</t>
++
++        <t>Expected under <xref target="outcomes"/> and CMP-2: run A is
++        <tt>satisfied</tt>, and its receipt remains authentic for run A.
++        Run B is <tt>indeterminate</tt>. The receipt does not establish
++        that run B was exercised or completed, because it names a
++        different run and observation boundary. An evaluator that
++        reports run B as <tt>satisfied</tt> fails this vector.</t>
++
++        <t>In a separate variant, the profile permits reuse of run A's receipt
++        under conditions stated in advance. Expected: any result that
++        reuses the receipt identifies it, retains its original binding,
++        and labels it as reused evidence. The result does not report a
++        fresh verification or completion of run B.</t>
++
++        <t>This vector is due to Muntaser Syed.</t>
++      </section>
++
+     </section>
+ 
+-    <section anchor="changes-03"><name>Changes from -02</name>
++<section anchor="changes-04"><name>Changes from -03</name>
++      <ul>
++        <li>Added to <xref target="outcomes"/> that an evaluator must report <tt>indeterminate</tt> when a check, resolver, or required recording observer fails, regardless of host process exit status, caller completion text, or transport success.</li>
++        <li>Added <tt>verifier_unreachable</tt> to <xref target="terminology"/>, <xref target="exr-1"/>, and <xref target="exr-2"/>, and added to <xref target="exr-1"/> recommended discriminating pairs for multi-field envelopes.</li>
++        <li>Added mid-stream truncation under HTTP 200 to <xref target="cmp-1"/>.</li>
++        <li>Added to <xref target="cmp-2"/> the binding of records to a run, check, input version, and observation boundary, and the conditions for explicit reuse. Completion artifacts from a prior run do not satisfy completeness for a subsequent run.</li>
++        <li>Added vectors <xref target="v7"/> through <xref target="v10"/> to <xref target="vectors"/>.</li>
++        <li>Clarified in <xref target="impl"/> which two vectors are the previously added prose vectors.</li>
++      </ul>
++    </section>
++
++        <section anchor="changes-03"><name>Changes from -02</name>
+       <ul>
+         <li>Renamed the outcomes in <xref target="outcomes"/> to the row-outcome names of <xref target="I-D.bu-agentproto-security-principal-binding"/>: verified to <tt>satisfied</tt>, violation to <tt>unsatisfied</tt>, and unverifiable to <tt>indeterminate</tt>. <tt>not-evaluated</tt> is unchanged. The definitions, requirements, and outcome count are unchanged, and the new names are used throughout, including the title of <xref target="exr-1"/>.</li>
+         <li>Added to <xref target="outcomes"/> a statement of where the names come from and how the dereference-layer values of the implementation in <xref target="impl"/> correspond to them.</li>
+@@ -1076,6 +1269,16 @@
+       work. <xref target="scope-and-venue"/> is the author's answer; it does not
+       imply Orie's agreement with that boundary.</t>
+ 
++      <t>Duola Xu proposed the rule in <xref target="outcomes"/> on host and
++      transport success signals, the <tt>verifier_unreachable</tt>
++      annotation, the discriminating pairs for multi-field envelopes,
++      and the requirements for truncated responses and completion
++      artifacts from prior runs.</t>
++
++      <t>Muntaser Syed proposed the matched pair in <xref target="v10"/> and the
++      binding of each record to its run, check, input version, and
++      observation boundary.</t>
++
+       <t>Acknowledgment does not imply endorsement of this document.</t>
+     </section>
+ 
