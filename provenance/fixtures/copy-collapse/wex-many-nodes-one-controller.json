@@ -1,0 +1,95 @@
+{
+  "schema": "agentwex.collapse-observations.v0",
+  "label": "exploratory fixture",
+  "not_a_signed_packet": true,
+  "provenance": {
+    "shape": "Synthesized from the public Agent WEX collapse rule and working-route-comp v0.3 fields. The conformance case many_nodes_one_controller is the same rule with four nodes; this file uses five so it lines up with the five-copy check. Signatures are placeholders and are not checked.",
+    "source": "https://github.com/agentwex/agentwex/blob/main/conformance/collapse/vectors.json and exchange/knowledge-exchange-v0.1/working-route-comp-v0.3.schema.json",
+    "live_packets": "Not vendored. See README.md in this directory."
+  },
+  "observations": [
+    {
+      "nodeId": "node-a",
+      "controllerGroupId": "ctrl-1",
+      "participantId": "party-1",
+      "outcome": "success",
+      "observedAt": "2026-08-19T00:00:00Z",
+      "schema": "agentwex.working-route-comp.v0.3",
+      "toolRegistry": "mcp",
+      "toolId": "io.github.example/github-mcp",
+      "toolVersion": "3.1.0",
+      "clientId": "claude-code",
+      "clientVersion": "1.7.0",
+      "environment": "linux-x64",
+      "authMode": "oauth-pkce",
+      "operation": "repository-search",
+      "capabilityId": "repository.search",
+      "effectClass": "read",
+      "resolutionKind": "none",
+      "routeFingerprint": "sha256:aaaaaaaa",
+      "provenanceRootId": "route-root-example",
+      "independenceBasis": "declared",
+      "attestation": {
+        "algorithm": "Ed25519",
+        "keyId": "wexkey_00000000000000000000000a",
+        "signature": "placeholder-not-a-signature"
+      }
+    },
+    {
+      "nodeId": "node-b",
+      "controllerGroupId": "ctrl-1",
+      "participantId": "party-1",
+      "outcome": "success",
+      "observedAt": "2026-08-19T00:01:00Z",
+      "provenanceRootId": "route-root-example",
+      "independenceBasis": "declared",
+      "attestation": {
+        "algorithm": "Ed25519",
+        "keyId": "wexkey_00000000000000000000000b",
+        "signature": "placeholder-not-a-signature"
+      }
+    },
+    {
+      "nodeId": "node-c",
+      "controllerGroupId": "ctrl-1",
+      "participantId": "party-1",
+      "outcome": "success",
+      "observedAt": "2026-08-19T00:02:00Z",
+      "provenanceRootId": "route-root-example",
+      "independenceBasis": "declared",
+      "attestation": {
+        "algorithm": "Ed25519",
+        "keyId": "wexkey_00000000000000000000000c",
+        "signature": "placeholder-not-a-signature"
+      }
+    },
+    {
+      "nodeId": "node-d",
+      "controllerGroupId": "ctrl-1",
+      "participantId": "party-2",
+      "outcome": "success",
+      "observedAt": "2026-08-19T00:03:00Z",
+      "provenanceRootId": "route-root-example",
+      "independenceBasis": "declared",
+      "attestation": {
+        "algorithm": "Ed25519",
+        "keyId": "wexkey_00000000000000000000000d",
+        "signature": "placeholder-not-a-signature"
+      }
+    },
+    {
+      "nodeId": "node-e",
+      "controllerGroupId": "ctrl-1",
+      "participantId": "party-2",
+      "outcome": "success",
+      "observedAt": "2026-08-19T00:04:00Z",
+      "provenanceRootId": "route-root-example",
+      "independenceBasis": "declared",
+      "attestation": {
+        "algorithm": "Ed25519",
+        "keyId": "wexkey_00000000000000000000000e",
+        "signature": "placeholder-not-a-signature"
+      }
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import MinorityProphetCore.Locality
 import MinorityProphetCore.Immunity
 import MinorityProphetCore.Margin
 import MinorityProphetCore.Copy
+import MinorityProphetCore.CopyCollapse
 import MinorityProphetCore.Counterexamples
 import MinorityProphetCore.Asymmetric
 import MinorityProphetCore.NarrowGate

@@ -1,0 +1,109 @@
+{
+  "schema": "amep.worked-case.copy-collapse.v1",
+  "label": "exploratory fixture",
+  "not_a_signed_packet": true,
+  "provenance": {
+    "shape": "AMEP spec v0.2 section 5.3 (grants are a set of products; plain actions and resources are one grant) and section 6 (canonical action and resource patterns). Parent edges follow section 5.4 mandate, 5.8 invocation.authority_ref, 5.9 effect.invocation, and 5.14 call_statement.invocation. The session shape follows interop/jfrog-ape/make_examples.py scope-FIN-3678. The AMEP IETF draft section 6 is the call-statement account of the same call.",
+    "live_packets": "Not vendored. See README.md in this directory for the drop-in path. Proofs are omitted on purpose: this check does not verify signatures, and these objects are not evidence."
+  },
+  "readings": {
+    "cited_grant_rows": "claims.grants lists four rows because the fs.read product is repeated",
+    "set_of_grant_pairs": "the set of (actions, resources) products has three members",
+    "copy_collapse": "every invocation cites one mandate, and every effect and call statement cites one of those invocations, so rootSet has one member"
+  },
+  "records": [
+    {
+      "id": "scope-FIN-3678",
+      "kind": "mandate",
+      "principal": "principal:fixture-owner",
+      "issuer": "issuer:fixture-owner",
+      "subject_agent": "agent:fixture-orders",
+      "claims": {
+        "grants": [
+          {"actions": ["fs.read"], "resources": ["repo:orders-service/*"]},
+          {"actions": ["fs.read"], "resources": ["repo:orders-service/*"]},
+          {"actions": ["fs.write"], "resources": ["repo:orders-service/src/orders/*", "repo:orders-service/tests/orders/*"]},
+          {"actions": ["vcs.push"], "resources": ["vcs:orders-service/refs/heads/feature/*"]}
+        ],
+        "ceiling": "write_shared",
+        "nbf": "2026-04-08T08:00:00Z",
+        "exp": "2026-04-08T18:00:00Z"
+      }
+    },
+    {
+      "id": "inv-read",
+      "kind": "invocation",
+      "authority_ref": "scope-FIN-3678",
+      "t": "2026-04-08T09:00:00Z",
+      "actor": "agent:fixture-orders",
+      "declared": {"action": "fs.read", "resource": "repo:orders-service/README.md", "effect": "read"}
+    },
+    {
+      "id": "inv-write",
+      "kind": "invocation",
+      "authority_ref": "scope-FIN-3678",
+      "t": "2026-04-08T09:05:00Z",
+      "actor": "agent:fixture-orders",
+      "declared": {"action": "fs.write", "resource": "repo:orders-service/src/orders/ticket.ts", "effect": "write_local"}
+    },
+    {
+      "id": "inv-push",
+      "kind": "invocation",
+      "authority_ref": "scope-FIN-3678",
+      "t": "2026-04-08T09:10:00Z",
+      "actor": "agent:fixture-orders",
+      "declared": {"action": "vcs.push", "resource": "vcs:orders-service/refs/heads/feature/fin-3678", "effect": "write_shared"}
+    },
+    {
+      "id": "e-read",
+      "kind": "effect",
+      "invocation": "inv-read",
+      "observed_by": "observer:fixture-workspace",
+      "assurance": "L1",
+      "executed": {"action": "fs.read", "resource": "repo:orders-service/README.md", "effect": "read"}
+    },
+    {
+      "id": "e-write",
+      "kind": "effect",
+      "invocation": "inv-write",
+      "observed_by": "observer:fixture-workspace",
+      "assurance": "L1",
+      "executed": {"action": "fs.write", "resource": "repo:orders-service/src/orders/ticket.ts", "effect": "write_local"}
+    },
+    {
+      "id": "e-push",
+      "kind": "effect",
+      "invocation": "inv-push",
+      "observed_by": "observer:fixture-gateway",
+      "assurance": "L2",
+      "executed": {"action": "vcs.push", "resource": "vcs:orders-service/refs/heads/feature/fin-3678", "effect": "write_shared"}
+    },
+    {
+      "id": "cs-read",
+      "kind": "call_statement",
+      "invocation": "inv-read",
+      "observed_by": "observer:fixture-workspace",
+      "disposition": "completed",
+      "effect_count": 1,
+      "t": "2026-04-08T09:00:01Z"
+    },
+    {
+      "id": "cs-write",
+      "kind": "call_statement",
+      "invocation": "inv-write",
+      "observed_by": "observer:fixture-workspace",
+      "disposition": "completed",
+      "effect_count": 1,
+      "t": "2026-04-08T09:05:01Z"
+    },
+    {
+      "id": "cs-push",
+      "kind": "call_statement",
+      "invocation": "inv-push",
+      "observed_by": "observer:fixture-gateway",
+      "disposition": "completed",
+      "effect_count": 1,
+      "t": "2026-04-08T09:10:01Z"
+    }
+  ]
+}
