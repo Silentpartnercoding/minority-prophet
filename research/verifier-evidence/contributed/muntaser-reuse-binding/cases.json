@@ -1,0 +1,211 @@
+{
+  "schema": "verifier-evidence.contributed-reuse-binding.v1",
+  "contributedBy": "Muntaser Syed",
+  "scope": "Illustrative Appendix A.10 companions; not a conformance suite. Expected records fixed before executing the verifier.",
+  "source": "V10 explicit reuse in public vectors_04.py",
+  "cases": [
+    {
+      "id": "MS-RB-00",
+      "description": "Explicit reuse of authentic A receipt; B remains incomplete",
+      "input": {
+        "target": {
+          "run": "B",
+          "check": "input-is-valid",
+          "checkRevision": "1",
+          "inputVersion": "input-v1",
+          "observationBoundary": {
+            "start": "start",
+            "end": "end"
+          }
+        },
+        "outputDirectory": [
+          {
+            "run": "A",
+            "check": "input-is-valid",
+            "checkRevision": "1",
+            "inputVersion": "input-v1",
+            "observationBoundary": {
+              "start": "start",
+              "end": "end"
+            },
+            "receipt": "PASS",
+            "outcome": "satisfied",
+            "checkCompleted": true,
+            "resolverCompleted": true,
+            "observerCompleted": true,
+            "flushed": true,
+            "integrity": "21112c8f50b3192e0125bb8511d57f9c648899f0c1ae06e020d430bce5adcf32"
+          }
+        ],
+        "hostExit": 0,
+        "failures": [
+          {
+            "run": "B",
+            "check": "input-is-valid",
+            "checkRevision": "1",
+            "inputVersion": "input-v1",
+            "observationBoundary": {
+              "start": "start",
+              "end": "observer-disconnected"
+            },
+            "reason": "required recording observer disconnected"
+          }
+        ],
+        "reusePolicy": {
+          "permitted": true,
+          "declaredBeforeRun": true,
+          "sourceRun": "A",
+          "sourceObservationBoundary": {
+            "start": "start",
+            "end": "end"
+          }
+        }
+      },
+      "expected": {
+        "outcome": "indeterminate",
+        "completeness": "indeterminate",
+        "fresh": false,
+        "reusedEvidence": {
+          "kind": "reused",
+          "outcome": "satisfied",
+          "originalBinding": {
+            "run": "A",
+            "check": "input-is-valid",
+            "checkRevision": "1",
+            "inputVersion": "input-v1",
+            "observationBoundary": {
+              "start": "start",
+              "end": "end"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "MS-RB-01",
+      "description": "Only sourceRun changes from A to C; reject prior reliance, not the interrupted current verification",
+      "input": {
+        "target": {
+          "run": "B",
+          "check": "input-is-valid",
+          "checkRevision": "1",
+          "inputVersion": "input-v1",
+          "observationBoundary": {
+            "start": "start",
+            "end": "end"
+          }
+        },
+        "outputDirectory": [
+          {
+            "run": "A",
+            "check": "input-is-valid",
+            "checkRevision": "1",
+            "inputVersion": "input-v1",
+            "observationBoundary": {
+              "start": "start",
+              "end": "end"
+            },
+            "receipt": "PASS",
+            "outcome": "satisfied",
+            "checkCompleted": true,
+            "resolverCompleted": true,
+            "observerCompleted": true,
+            "flushed": true,
+            "integrity": "21112c8f50b3192e0125bb8511d57f9c648899f0c1ae06e020d430bce5adcf32"
+          }
+        ],
+        "hostExit": 0,
+        "failures": [
+          {
+            "run": "B",
+            "check": "input-is-valid",
+            "checkRevision": "1",
+            "inputVersion": "input-v1",
+            "observationBoundary": {
+              "start": "start",
+              "end": "observer-disconnected"
+            },
+            "reason": "required recording observer disconnected"
+          }
+        ],
+        "reusePolicy": {
+          "permitted": true,
+          "declaredBeforeRun": true,
+          "sourceRun": "C",
+          "sourceObservationBoundary": {
+            "start": "start",
+            "end": "end"
+          }
+        }
+      },
+      "expected": {
+        "outcome": "indeterminate",
+        "completeness": "indeterminate",
+        "fresh": false
+      }
+    },
+    {
+      "id": "MS-RB-02",
+      "description": "Only sourceObservationBoundary.end changes; reject prior reliance, current verification remains indeterminate",
+      "input": {
+        "target": {
+          "run": "B",
+          "check": "input-is-valid",
+          "checkRevision": "1",
+          "inputVersion": "input-v1",
+          "observationBoundary": {
+            "start": "start",
+            "end": "end"
+          }
+        },
+        "outputDirectory": [
+          {
+            "run": "A",
+            "check": "input-is-valid",
+            "checkRevision": "1",
+            "inputVersion": "input-v1",
+            "observationBoundary": {
+              "start": "start",
+              "end": "end"
+            },
+            "receipt": "PASS",
+            "outcome": "satisfied",
+            "checkCompleted": true,
+            "resolverCompleted": true,
+            "observerCompleted": true,
+            "flushed": true,
+            "integrity": "21112c8f50b3192e0125bb8511d57f9c648899f0c1ae06e020d430bce5adcf32"
+          }
+        ],
+        "hostExit": 0,
+        "failures": [
+          {
+            "run": "B",
+            "check": "input-is-valid",
+            "checkRevision": "1",
+            "inputVersion": "input-v1",
+            "observationBoundary": {
+              "start": "start",
+              "end": "observer-disconnected"
+            },
+            "reason": "required recording observer disconnected"
+          }
+        ],
+        "reusePolicy": {
+          "permitted": true,
+          "declaredBeforeRun": true,
+          "sourceRun": "A",
+          "sourceObservationBoundary": {
+            "start": "start",
+            "end": "different-end"
+          }
+        }
+      },
+      "expected": {
+        "outcome": "indeterminate",
+        "completeness": "indeterminate",
+        "fresh": false
+      }
+    }
+  ]
+}
