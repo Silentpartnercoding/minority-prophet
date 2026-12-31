@@ -1,0 +1,441 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/duolaAmengweb3/agentproto-verifier-evidence/schemas/duola-verifier-evidence-v2.schema.json",
+  "title": "Exploratory Verifier-Evidence Test-Vector Record (repository -04 snapshot & public -05 replies)",
+  "description": "Informational companion schema for synthetic test vectors aligned with the repository -04 snapshot (papers/ietf/draft-he-agentproto-verifier-evidence-04.txt at commit cedb40bd8bda9b5d609b5dbe328bace62a657012, Sections 3, 5-9 and Appendices A.7-A.9; in the IETF-published -04, stale reused-directory artifacts appear in Appendix B and unreachable verifier / interrupted response appear in Appendix C). Timestamp separation for verifier_unreachable follows planned -05 notes from public mailing-list replies, not a published specification. Defines no wire protocol, encoding standard, or conformance claim. Note: Draft 2020-12 integer allows integer-valued JSON floats (e.g., 5000.0) while rejecting booleans; real calendar validation, dynamic declared_records vs received_records equality, two-rule shadow entailment, and declared-vs-computed verdict consistency are enforced by verify.py as a separate semantic layer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "target",
+    "attempt",
+    "host",
+    "transport",
+    "directory",
+    "shadow_evidence"
+  ],
+  "properties": {
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run",
+        "check",
+        "checkRevision",
+        "inputVersion",
+        "observationBoundary"
+      ],
+      "properties": {
+        "run": { "type": "string", "minLength": 1 },
+        "check": { "type": "string", "minLength": 1 },
+        "checkRevision": { "type": "string", "minLength": 1 },
+        "inputVersion": { "type": "string", "minLength": 1 },
+        "observationBoundary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["start", "end"],
+          "properties": {
+            "start": { "type": "string", "minLength": 1 },
+            "end": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "attempt": {
+      "description": "Contains both raw attempt observation fields (attempt_id, evaluator_attempt_at, verifier_checked_at, record_produced_at, deadline_ms, retry_count, transport_error, not_evaluated_reason) and declared conclusion fields (outcome, annotation, exercised, counts_toward_pair_coverage, rule_id). verify.py strictly checks that all declared conclusion fields match the computed verdict.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attempt_id",
+        "outcome",
+        "annotation",
+        "exercised",
+        "counts_toward_pair_coverage",
+        "rule_id",
+        "evaluator_attempt_at",
+        "verifier_checked_at",
+        "record_produced_at",
+        "deadline_ms",
+        "retry_count",
+        "transport_error",
+        "not_evaluated_reason"
+      ],
+      "properties": {
+        "attempt_id": { "type": ["string", "null"], "minLength": 1 },
+        "outcome": {
+          "type": "string",
+          "enum": ["satisfied", "unsatisfied", "indeterminate", "not-evaluated"]
+        },
+        "annotation": {
+          "type": "string",
+          "enum": [
+            "none",
+            "exercised",
+            "verifier_unreachable",
+            "reachable-unexercised",
+            "shadowed-unreachable",
+            "implemented-unexercised",
+            "not-attempted"
+          ]
+        },
+        "exercised": { "type": "boolean" },
+        "counts_toward_pair_coverage": { "type": "boolean" },
+        "rule_id": { "type": ["string", "null"], "minLength": 1 },
+        "evaluator_attempt_at": {
+          "description": "RFC 3339 UTC timestamp recorded by the evaluator when it attempted to reach the verifier. Distinct from verifier_checked_at. The negative lookahead (?!\\n) rejects trailing newlines under both ECMA-262 and Python re.search.",
+          "type": ["string", "null"],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?Z$(?!\\n)"
+        },
+        "verifier_checked_at": {
+          "description": "RFC 3339 UTC timestamp when the verifier actually performed the check. MUST be null for verifier_unreachable and not-evaluated.",
+          "type": ["string", "null"],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?Z$(?!\\n)"
+        },
+        "record_produced_at": {
+          "description": "RFC 3339 UTC timestamp when the evaluation record was produced (required for not-evaluated records per Section 6).",
+          "type": ["string", "null"],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?Z$(?!\\n)"
+        },
+        "deadline_ms": { "type": ["integer", "null"], "minimum": 1 },
+        "retry_count": { "type": "integer", "minimum": 0 },
+        "transport_error": { "type": ["string", "null"], "minLength": 1 },
+        "not_evaluated_reason": { "type": ["string", "null"], "minLength": 1 }
+      }
+    },
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exit_code",
+        "caller_completion_text",
+        "http_status",
+        "check_completed",
+        "resolver_completed",
+        "observer_completed",
+        "flushed"
+      ],
+      "properties": {
+        "exit_code": { "type": "integer" },
+        "caller_completion_text": { "type": "string" },
+        "http_status": { "type": "integer", "minimum": 100, "maximum": 599 },
+        "check_completed": { "type": "boolean" },
+        "resolver_completed": { "type": "boolean" },
+        "observer_completed": { "type": "boolean" },
+        "flushed": { "type": "boolean" }
+      }
+    },
+    "transport": {
+      "description": "Single-layer HTTP/framing response stream for this same attempt. Any framing failure (framing_complete=false, end_observed=false, records_valid=false, or declared_records != received_records) is mutually exclusive with verifier_unreachable.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "framing_complete",
+        "end_observed",
+        "declared_records",
+        "received_records",
+        "records_valid",
+        "has_error_field",
+        "error_value",
+        "sibling_well_formed"
+      ],
+      "properties": {
+        "framing_complete": { "type": "boolean" },
+        "end_observed": { "type": "boolean" },
+        "declared_records": { "type": "array", "items": { "type": "integer" } },
+        "received_records": { "type": "array", "items": { "type": "integer" } },
+        "records_valid": { "type": "boolean" },
+        "has_error_field": { "type": "boolean" },
+        "error_value": {},
+        "sibling_well_formed": { "type": "boolean" }
+      }
+    },
+    "directory": {
+      "description": "Current output directory state and current-run artifact binding. Enforces current-run binding only; does not implement PR #255 explicit Run C reuse policy.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reused_output_dir",
+        "prior_run_artifact_present",
+        "prior_run_id",
+        "prior_run_artifact_authentic",
+        "current_run_artifact_present",
+        "artifact_binding",
+        "artifact_integrity_valid",
+        "artifact_complete",
+        "current_run_failed",
+        "reuse_declared_before_run",
+        "reuse_permitted"
+      ],
+      "properties": {
+        "reused_output_dir": { "type": "boolean" },
+        "prior_run_artifact_present": { "type": "boolean" },
+        "prior_run_id": { "type": ["string", "null"], "minLength": 1 },
+        "prior_run_artifact_authentic": { "type": "boolean" },
+        "current_run_artifact_present": { "type": "boolean" },
+        "artifact_binding": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": [
+            "run",
+            "check",
+            "checkRevision",
+            "inputVersion",
+            "observationBoundary"
+          ],
+          "properties": {
+            "run": { "type": "string", "minLength": 1 },
+            "check": { "type": "string", "minLength": 1 },
+            "checkRevision": { "type": "string", "minLength": 1 },
+            "inputVersion": { "type": "string", "minLength": 1 },
+            "observationBoundary": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["start", "end"],
+              "properties": {
+                "start": { "type": "string", "minLength": 1 },
+                "end": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        },
+        "artifact_integrity_valid": { "type": "boolean" },
+        "artifact_complete": { "type": "boolean" },
+        "current_run_failed": { "type": "boolean" },
+        "reuse_declared_before_run": { "type": "boolean" },
+        "reuse_permitted": { "type": "boolean" }
+      }
+    },
+    "shadow_evidence": {
+      "description": "Optional two-rule domain entailment evidence required when claiming shadowed-unreachable (Section 7 and Appendix A.6).",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": [
+        "shadowing_rule",
+        "shadowed_rule",
+        "input_domain_description",
+        "precedence_order",
+        "domain_implies_shadowing",
+        "sample_inputs"
+      ],
+      "properties": {
+        "shadowing_rule": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "condition_kind", "threshold"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "condition_kind": { "enum": ["lt"] },
+            "threshold": { "type": "integer" }
+          }
+        },
+        "shadowed_rule": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "condition_kind", "threshold"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "condition_kind": { "enum": ["lt"] },
+            "threshold": { "type": "integer" }
+          }
+        },
+        "input_domain_description": { "type": "string", "minLength": 1 },
+        "precedence_order": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "domain_implies_shadowing": { "type": "boolean" },
+        "sample_inputs": {
+          "type": "array",
+          "items": { "type": "integer" }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "attempt": {
+            "properties": {
+              "annotation": { "const": "verifier_unreachable" }
+            },
+            "required": ["annotation"]
+          }
+        },
+        "required": ["attempt"]
+      },
+      "then": {
+        "properties": {
+          "attempt": {
+            "required": [
+              "attempt_id",
+              "evaluator_attempt_at",
+              "deadline_ms",
+              "transport_error"
+            ],
+            "properties": {
+              "attempt_id": { "type": "string", "minLength": 1 },
+              "outcome": { "const": "indeterminate" },
+              "exercised": { "const": false },
+              "counts_toward_pair_coverage": { "const": false },
+              "evaluator_attempt_at": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?Z$(?!\\n)"
+              },
+              "verifier_checked_at": { "type": "null" },
+              "deadline_ms": { "type": "integer", "minimum": 1 },
+              "transport_error": { "type": "string", "minLength": 1 },
+              "not_evaluated_reason": { "type": "null" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "attempt": {
+            "properties": {
+              "outcome": { "const": "not-evaluated" }
+            },
+            "required": ["outcome"]
+          }
+        },
+        "required": ["attempt"]
+      },
+      "then": {
+        "properties": {
+          "attempt": {
+            "required": ["record_produced_at", "not_evaluated_reason"],
+            "properties": {
+              "attempt_id": { "type": "null" },
+              "annotation": { "const": "not-attempted" },
+              "exercised": { "const": false },
+              "counts_toward_pair_coverage": { "const": false },
+              "evaluator_attempt_at": { "type": "null" },
+              "verifier_checked_at": { "type": "null" },
+              "record_produced_at": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?Z$(?!\\n)"
+              },
+              "deadline_ms": { "type": "null" },
+              "transport_error": { "type": "null" },
+              "not_evaluated_reason": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "attempt": {
+            "properties": {
+              "outcome": { "enum": ["satisfied", "unsatisfied"] }
+            },
+            "required": ["outcome"]
+          }
+        },
+        "required": ["attempt"]
+      },
+      "then": {
+        "properties": {
+          "attempt": {
+            "required": ["verifier_checked_at"],
+            "properties": {
+              "verifier_checked_at": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?Z$(?!\\n)"
+              },
+              "annotation": {
+                "not": { "const": "verifier_unreachable" }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "attempt": {
+            "properties": {
+              "annotation": { "const": "shadowed-unreachable" }
+            },
+            "required": ["annotation"]
+          }
+        },
+        "required": ["attempt"]
+      },
+      "then": {
+        "properties": {
+          "attempt": {
+            "required": ["verifier_checked_at"],
+            "properties": {
+              "outcome": { "enum": ["indeterminate", "unsatisfied"] },
+              "exercised": { "const": false },
+              "counts_toward_pair_coverage": { "const": false },
+              "verifier_checked_at": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?Z$(?!\\n)"
+              }
+            }
+          },
+          "host": {
+            "properties": {
+              "check_completed": { "const": true }
+            },
+            "required": ["check_completed"]
+          },
+          "shadow_evidence": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "transport": {
+                "properties": { "framing_complete": { "const": false } },
+                "required": ["framing_complete"]
+              }
+            },
+            "required": ["transport"]
+          },
+          {
+            "properties": {
+              "transport": {
+                "properties": { "end_observed": { "const": false } },
+                "required": ["end_observed"]
+              }
+            },
+            "required": ["transport"]
+          },
+          {
+            "properties": {
+              "transport": {
+                "properties": { "records_valid": { "const": false } },
+                "required": ["records_valid"]
+              }
+            },
+            "required": ["transport"]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "attempt": {
+            "properties": {
+              "annotation": {
+                "not": { "const": "verifier_unreachable" }
+              },
+              "transport_error": { "type": "null" }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

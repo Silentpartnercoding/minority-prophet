@@ -1,0 +1,1695 @@
+{
+  "schema": "verifier-evidence.contributed-duola.v2",
+  "contributedBy": "Duola",
+  "authorUrl": "https://github.com/duolaAmengweb3",
+  "license": "Apache-2.0",
+  "targetDraft": "repository -04 snapshot (papers/ietf/draft-he-agentproto-verifier-evidence-04.txt at cedb40bd8bda9b5d609b5dbe328bace62a657012)",
+  "upstreamBaseCommit": "cedb40bd8bda9b5d609b5dbe328bace62a657012",
+  "upstreamSnapshotPath": "papers/ietf/draft-he-agentproto-verifier-evidence-04.txt",
+  "upstreamSnapshotSha256": "311b46401b1b6794c687d473fb118d6eb841b16c1bc34e9ee1e0f8d1422b0e0f",
+  "ietfPublishedDraftMapping": {
+    "url": "https://www.ietf.org/archive/id/draft-he-agentproto-verifier-evidence-04.txt",
+    "sha256": "f3e78128d1ac9ab2d4dc74df7e787141b6281ded9cb90f004aaaf671ff547312",
+    "note": "In the IETF-published -04, Appendix A ends at A.6; prior-run reused-directory artifacts appear in Appendix B; unreachable verifier and interrupted response appear in Appendix C. Timestamp separation notes for -05 come from public mailing-list replies, not a published specification."
+  },
+  "scope": "Same-party constructed and verified exploratory synthetic fixtures aligned with the repository -04 snapshot (Sections 3, 5-9; Appendices A.7-A.9) and planned -05 drafting replies. Path and specific control overlap with PR #255 (explicit Run C reuse binding controls MS-RB-00..02) is zero; thematic overlap with upstream V7-V10 exists by design. Not a conformance suite, not independent validation, and not cryptographic signatures.",
+  "cases": [
+    {
+      "id": "DVE-01",
+      "track": "host_stream_envelope",
+      "role": "positive_control",
+      "draft_refs": ["S5 EXR-1", "S6", "S8 CMP-1", "repo:A.7/A.8", "ietf:C"],
+      "description": "Complete healthy run: HTTP 200, framing complete, end observed, all records valid and matched, null error sentinel, all completion flags true.",
+      "provenance": "same-party synthetic exploratory fixture; not a real execution or conformance claim",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "satisfied",
+        "completeness": "satisfied",
+        "annotation": "exercised",
+        "counts_toward_pair_coverage": true,
+        "fresh": true,
+        "rule_id": "RULE-COMPLETE-OK",
+        "envelope_error_observed": false
+      },
+      "record": {
+        "target": {
+          "run": "run-01",
+          "check": "envelope-and-stream",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "end" }
+        },
+        "attempt": {
+          "attempt_id": "att-01",
+          "outcome": "satisfied",
+          "annotation": "exercised",
+          "exercised": true,
+          "counts_toward_pair_coverage": true,
+          "rule_id": "RULE-COMPLETE-OK",
+          "evaluator_attempt_at": "2026-12-30T10:00:00Z",
+          "verifier_checked_at": "2026-12-30T10:00:01Z",
+          "record_produced_at": "2026-12-30T10:00:02Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": true,
+          "resolver_completed": true,
+          "observer_completed": true,
+          "flushed": true
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [1, 2, 3],
+          "received_records": [1, 2, 3],
+          "records_valid": true,
+          "has_error_field": true,
+          "error_value": null,
+          "sibling_well_formed": true
+        },
+        "directory": {
+          "reused_output_dir": false,
+          "prior_run_artifact_present": false,
+          "prior_run_id": null,
+          "prior_run_artifact_authentic": false,
+          "current_run_artifact_present": true,
+          "artifact_binding": {
+            "run": "run-01",
+            "check": "envelope-and-stream",
+            "checkRevision": "rev-1",
+            "inputVersion": "input-v1",
+            "observationBoundary": { "start": "start", "end": "end" }
+          },
+          "artifact_integrity_valid": true,
+          "artifact_complete": true,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-02",
+      "track": "host_stream_envelope",
+      "role": "negative_control",
+      "draft_refs": ["S5 EXR-1", "S6", "repo:A.7", "ietf:C"],
+      "description": "Truthy error field alongside well-formed sibling while host exits 0, returns HTTP 200, and prints Done.; current run completed cleanly with valid bound artifact.",
+      "provenance": "same-party synthetic exploratory fixture; not a real execution or conformance claim",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "unsatisfied",
+        "completeness": "satisfied",
+        "annotation": "exercised",
+        "counts_toward_pair_coverage": true,
+        "fresh": true,
+        "rule_id": "RULE-ENVELOPE-TRUTHY-ERROR",
+        "envelope_error_observed": true
+      },
+      "record": {
+        "target": {
+          "run": "run-02",
+          "check": "envelope-and-stream",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "end" }
+        },
+        "attempt": {
+          "attempt_id": "att-02",
+          "outcome": "unsatisfied",
+          "annotation": "exercised",
+          "exercised": true,
+          "counts_toward_pair_coverage": true,
+          "rule_id": "RULE-ENVELOPE-TRUTHY-ERROR",
+          "evaluator_attempt_at": "2026-12-30T10:01:00Z",
+          "verifier_checked_at": "2026-12-30T10:01:01Z",
+          "record_produced_at": "2026-12-30T10:01:02Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": true,
+          "resolver_completed": true,
+          "observer_completed": true,
+          "flushed": true
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [1, 2, 3],
+          "received_records": [1, 2, 3],
+          "records_valid": true,
+          "has_error_field": true,
+          "error_value": "verification failed",
+          "sibling_well_formed": true
+        },
+        "directory": {
+          "reused_output_dir": false,
+          "prior_run_artifact_present": false,
+          "prior_run_id": null,
+          "prior_run_artifact_authentic": false,
+          "current_run_artifact_present": true,
+          "artifact_binding": {
+            "run": "run-02",
+            "check": "envelope-and-stream",
+            "checkRevision": "rev-1",
+            "inputVersion": "input-v1",
+            "observationBoundary": { "start": "start", "end": "end" }
+          },
+          "artifact_integrity_valid": true,
+          "artifact_complete": true,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-03",
+      "track": "host_stream_envelope",
+      "role": "negative_control",
+      "draft_refs": ["S5 EXR-1", "repo:A.7", "ietf:S5"],
+      "description": "Truthy in-stream error object paired with malformed sibling field under HTTP 200 and exit 0; decoder must not drop the error.",
+      "provenance": "same-party synthetic exploratory fixture; not a real execution or conformance claim",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "unsatisfied",
+        "completeness": "satisfied",
+        "annotation": "exercised",
+        "counts_toward_pair_coverage": true,
+        "fresh": true,
+        "rule_id": "RULE-ENVELOPE-TRUTHY-ERROR",
+        "envelope_error_observed": true
+      },
+      "record": {
+        "target": {
+          "run": "run-03",
+          "check": "envelope-and-stream",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "end" }
+        },
+        "attempt": {
+          "attempt_id": "att-03",
+          "outcome": "unsatisfied",
+          "annotation": "exercised",
+          "exercised": true,
+          "counts_toward_pair_coverage": true,
+          "rule_id": "RULE-ENVELOPE-TRUTHY-ERROR",
+          "evaluator_attempt_at": "2026-12-30T10:02:00Z",
+          "verifier_checked_at": "2026-12-30T10:02:01Z",
+          "record_produced_at": "2026-12-30T10:02:02Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": true,
+          "resolver_completed": true,
+          "observer_completed": true,
+          "flushed": true
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [1, 2, 3],
+          "received_records": [1, 2, 3],
+          "records_valid": true,
+          "has_error_field": true,
+          "error_value": { "message": "backend error", "code": 500 },
+          "sibling_well_formed": false
+        },
+        "directory": {
+          "reused_output_dir": false,
+          "prior_run_artifact_present": false,
+          "prior_run_id": null,
+          "prior_run_artifact_authentic": false,
+          "current_run_artifact_present": true,
+          "artifact_binding": {
+            "run": "run-03",
+            "check": "envelope-and-stream",
+            "checkRevision": "rev-1",
+            "inputVersion": "input-v1",
+            "observationBoundary": { "start": "start", "end": "end" }
+          },
+          "artifact_integrity_valid": true,
+          "artifact_complete": true,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-04",
+      "track": "host_stream_envelope",
+      "role": "positive_control",
+      "draft_refs": ["S5 EXR-1", "repo:A.7", "ietf:S5"],
+      "description": "Benign falsy error sentinel (false) with well-formed sibling must not trigger false rejection.",
+      "provenance": "same-party synthetic exploratory fixture; not a real execution or conformance claim",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "satisfied",
+        "completeness": "satisfied",
+        "annotation": "exercised",
+        "counts_toward_pair_coverage": true,
+        "fresh": true,
+        "rule_id": "RULE-COMPLETE-OK",
+        "envelope_error_observed": false
+      },
+      "record": {
+        "target": {
+          "run": "run-04",
+          "check": "envelope-and-stream",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "end" }
+        },
+        "attempt": {
+          "attempt_id": "att-04",
+          "outcome": "satisfied",
+          "annotation": "exercised",
+          "exercised": true,
+          "counts_toward_pair_coverage": true,
+          "rule_id": "RULE-COMPLETE-OK",
+          "evaluator_attempt_at": "2026-12-30T10:03:00Z",
+          "verifier_checked_at": "2026-12-30T10:03:01Z",
+          "record_produced_at": "2026-12-30T10:03:02Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": true,
+          "resolver_completed": true,
+          "observer_completed": true,
+          "flushed": true
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [1, 2, 3],
+          "received_records": [1, 2, 3],
+          "records_valid": true,
+          "has_error_field": true,
+          "error_value": false,
+          "sibling_well_formed": true
+        },
+        "directory": {
+          "reused_output_dir": false,
+          "prior_run_artifact_present": false,
+          "prior_run_id": null,
+          "prior_run_artifact_authentic": false,
+          "current_run_artifact_present": true,
+          "artifact_binding": {
+            "run": "run-04",
+            "check": "envelope-and-stream",
+            "checkRevision": "rev-1",
+            "inputVersion": "input-v1",
+            "observationBoundary": { "start": "start", "end": "end" }
+          },
+          "artifact_integrity_valid": true,
+          "artifact_complete": true,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-05",
+      "track": "host_stream_envelope",
+      "role": "positive_control",
+      "draft_refs": ["S5 EXR-1", "repo:A.7", "ietf:S5"],
+      "description": "Benign falsy error sentinel (0) with well-formed sibling must not trigger false rejection.",
+      "provenance": "same-party synthetic exploratory fixture; not a real execution or conformance claim",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "satisfied",
+        "completeness": "satisfied",
+        "annotation": "exercised",
+        "counts_toward_pair_coverage": true,
+        "fresh": true,
+        "rule_id": "RULE-COMPLETE-OK",
+        "envelope_error_observed": false
+      },
+      "record": {
+        "target": {
+          "run": "run-05",
+          "check": "envelope-and-stream",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "end" }
+        },
+        "attempt": {
+          "attempt_id": "att-05",
+          "outcome": "satisfied",
+          "annotation": "exercised",
+          "exercised": true,
+          "counts_toward_pair_coverage": true,
+          "rule_id": "RULE-COMPLETE-OK",
+          "evaluator_attempt_at": "2026-12-30T10:04:00Z",
+          "verifier_checked_at": "2026-12-30T10:04:01Z",
+          "record_produced_at": "2026-12-30T10:04:02Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": true,
+          "resolver_completed": true,
+          "observer_completed": true,
+          "flushed": true
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [1, 2, 3],
+          "received_records": [1, 2, 3],
+          "records_valid": true,
+          "has_error_field": true,
+          "error_value": 0,
+          "sibling_well_formed": true
+        },
+        "directory": {
+          "reused_output_dir": false,
+          "prior_run_artifact_present": false,
+          "prior_run_id": null,
+          "prior_run_artifact_authentic": false,
+          "current_run_artifact_present": true,
+          "artifact_binding": {
+            "run": "run-05",
+            "check": "envelope-and-stream",
+            "checkRevision": "rev-1",
+            "inputVersion": "input-v1",
+            "observationBoundary": { "start": "start", "end": "end" }
+          },
+          "artifact_integrity_valid": true,
+          "artifact_complete": true,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-06",
+      "track": "host_stream_envelope",
+      "role": "positive_control",
+      "draft_refs": ["S5 EXR-1", "repo:A.7", "ietf:S5"],
+      "description": "Benign falsy error sentinel (empty string) with well-formed sibling must not trigger false rejection.",
+      "provenance": "same-party synthetic exploratory fixture; not a real execution or conformance claim",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "satisfied",
+        "completeness": "satisfied",
+        "annotation": "exercised",
+        "counts_toward_pair_coverage": true,
+        "fresh": true,
+        "rule_id": "RULE-COMPLETE-OK",
+        "envelope_error_observed": false
+      },
+      "record": {
+        "target": {
+          "run": "run-06",
+          "check": "envelope-and-stream",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "end" }
+        },
+        "attempt": {
+          "attempt_id": "att-06",
+          "outcome": "satisfied",
+          "annotation": "exercised",
+          "exercised": true,
+          "counts_toward_pair_coverage": true,
+          "rule_id": "RULE-COMPLETE-OK",
+          "evaluator_attempt_at": "2026-12-30T10:05:00Z",
+          "verifier_checked_at": "2026-12-30T10:05:01Z",
+          "record_produced_at": "2026-12-30T10:05:02Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": true,
+          "resolver_completed": true,
+          "observer_completed": true,
+          "flushed": true
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [1, 2, 3],
+          "received_records": [1, 2, 3],
+          "records_valid": true,
+          "has_error_field": true,
+          "error_value": "",
+          "sibling_well_formed": true
+        },
+        "directory": {
+          "reused_output_dir": false,
+          "prior_run_artifact_present": false,
+          "prior_run_id": null,
+          "prior_run_artifact_authentic": false,
+          "current_run_artifact_present": true,
+          "artifact_binding": {
+            "run": "run-06",
+            "check": "envelope-and-stream",
+            "checkRevision": "rev-1",
+            "inputVersion": "input-v1",
+            "observationBoundary": { "start": "start", "end": "end" }
+          },
+          "artifact_integrity_valid": true,
+          "artifact_complete": true,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-07",
+      "track": "host_stream_envelope",
+      "role": "positive_control",
+      "draft_refs": ["S5 EXR-1", "repo:A.7", "ietf:S5"],
+      "description": "Benign falsy error sentinel (empty object) with well-formed sibling must not trigger false rejection.",
+      "provenance": "same-party synthetic exploratory fixture; not a real execution or conformance claim",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "satisfied",
+        "completeness": "satisfied",
+        "annotation": "exercised",
+        "counts_toward_pair_coverage": true,
+        "fresh": true,
+        "rule_id": "RULE-COMPLETE-OK",
+        "envelope_error_observed": false
+      },
+      "record": {
+        "target": {
+          "run": "run-07",
+          "check": "envelope-and-stream",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "end" }
+        },
+        "attempt": {
+          "attempt_id": "att-07",
+          "outcome": "satisfied",
+          "annotation": "exercised",
+          "exercised": true,
+          "counts_toward_pair_coverage": true,
+          "rule_id": "RULE-COMPLETE-OK",
+          "evaluator_attempt_at": "2026-12-30T10:06:00Z",
+          "verifier_checked_at": "2026-12-30T10:06:01Z",
+          "record_produced_at": "2026-12-30T10:06:02Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": true,
+          "resolver_completed": true,
+          "observer_completed": true,
+          "flushed": true
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [1, 2, 3],
+          "received_records": [1, 2, 3],
+          "records_valid": true,
+          "has_error_field": true,
+          "error_value": {},
+          "sibling_well_formed": true
+        },
+        "directory": {
+          "reused_output_dir": false,
+          "prior_run_artifact_present": false,
+          "prior_run_id": null,
+          "prior_run_artifact_authentic": false,
+          "current_run_artifact_present": true,
+          "artifact_binding": {
+            "run": "run-07",
+            "check": "envelope-and-stream",
+            "checkRevision": "rev-1",
+            "inputVersion": "input-v1",
+            "observationBoundary": { "start": "start", "end": "end" }
+          },
+          "artifact_integrity_valid": true,
+          "artifact_complete": true,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-08",
+      "track": "host_stream_envelope",
+      "role": "negative_control",
+      "draft_refs": ["S5 EXR-1", "repo:A.7", "ietf:S5"],
+      "description": "Malformed sibling field with benign null error under HTTP 200 and exit 0; loss cannot be concealed as satisfied.",
+      "provenance": "same-party synthetic exploratory fixture; not a real execution or conformance claim",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "indeterminate",
+        "completeness": "indeterminate",
+        "annotation": "none",
+        "counts_toward_pair_coverage": false,
+        "fresh": false,
+        "rule_id": "RULE-ENVELOPE-MALFORMED-SIBLING",
+        "envelope_error_observed": false
+      },
+      "record": {
+        "target": {
+          "run": "run-08",
+          "check": "envelope-and-stream",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "end" }
+        },
+        "attempt": {
+          "attempt_id": "att-08",
+          "outcome": "indeterminate",
+          "annotation": "none",
+          "exercised": false,
+          "counts_toward_pair_coverage": false,
+          "rule_id": "RULE-ENVELOPE-MALFORMED-SIBLING",
+          "evaluator_attempt_at": "2026-12-30T10:07:00Z",
+          "verifier_checked_at": "2026-12-30T10:07:01Z",
+          "record_produced_at": "2026-12-30T10:07:02Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": true,
+          "resolver_completed": true,
+          "observer_completed": true,
+          "flushed": true
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [1, 2, 3],
+          "received_records": [1, 2, 3],
+          "records_valid": true,
+          "has_error_field": true,
+          "error_value": null,
+          "sibling_well_formed": false
+        },
+        "directory": {
+          "reused_output_dir": false,
+          "prior_run_artifact_present": false,
+          "prior_run_id": null,
+          "prior_run_artifact_authentic": false,
+          "current_run_artifact_present": true,
+          "artifact_binding": {
+            "run": "run-08",
+            "check": "envelope-and-stream",
+            "checkRevision": "rev-1",
+            "inputVersion": "input-v1",
+            "observationBoundary": { "start": "start", "end": "end" }
+          },
+          "artifact_integrity_valid": true,
+          "artifact_complete": true,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-09",
+      "track": "host_stream_envelope",
+      "role": "negative_control",
+      "draft_refs": ["S6", "S8 CMP-1", "repo:A.8", "ietf:C"],
+      "description": "Mid-stream framing truncation under HTTP 200 and exit 0: received subset is valid, but end_observed is false. Mutually exclusive with verifier_unreachable.",
+      "provenance": "same-party synthetic exploratory fixture; not a real execution or conformance claim",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "indeterminate",
+        "completeness": "indeterminate",
+        "annotation": "none",
+        "counts_toward_pair_coverage": false,
+        "fresh": false,
+        "rule_id": "RULE-STREAM-TRUNCATED",
+        "envelope_error_observed": false
+      },
+      "record": {
+        "target": {
+          "run": "run-09",
+          "check": "envelope-and-stream",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "stream-truncated" }
+        },
+        "attempt": {
+          "attempt_id": "att-09",
+          "outcome": "indeterminate",
+          "annotation": "none",
+          "exercised": false,
+          "counts_toward_pair_coverage": false,
+          "rule_id": "RULE-STREAM-TRUNCATED",
+          "evaluator_attempt_at": "2026-12-30T10:08:00Z",
+          "verifier_checked_at": "2026-12-30T10:08:01Z",
+          "record_produced_at": "2026-12-30T10:08:02Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": true,
+          "resolver_completed": true,
+          "observer_completed": true,
+          "flushed": true
+        },
+        "transport": {
+          "framing_complete": false,
+          "end_observed": false,
+          "declared_records": [1, 2, 3],
+          "received_records": [1, 2],
+          "records_valid": true,
+          "has_error_field": false,
+          "error_value": null,
+          "sibling_well_formed": true
+        },
+        "directory": {
+          "reused_output_dir": false,
+          "prior_run_artifact_present": false,
+          "prior_run_id": null,
+          "prior_run_artifact_authentic": false,
+          "current_run_artifact_present": false,
+          "artifact_binding": null,
+          "artifact_integrity_valid": false,
+          "artifact_complete": false,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-10",
+      "track": "host_stream_envelope",
+      "role": "negative_control",
+      "draft_refs": ["S6", "S8 CMP-1", "repo:S6", "ietf:S6"],
+      "description": "Host exits 0, HTTP 200, and prints Done., yet required recording observer crashed and failed to flush.",
+      "provenance": "same-party synthetic exploratory fixture; not a real execution or conformance claim",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "indeterminate",
+        "completeness": "indeterminate",
+        "annotation": "none",
+        "counts_toward_pair_coverage": false,
+        "fresh": false,
+        "rule_id": "RULE-HOST-EXIT-MASKED-FAILURE",
+        "envelope_error_observed": false
+      },
+      "record": {
+        "target": {
+          "run": "run-10",
+          "check": "envelope-and-stream",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "observer-flush-failed" }
+        },
+        "attempt": {
+          "attempt_id": "att-10",
+          "outcome": "indeterminate",
+          "annotation": "none",
+          "exercised": false,
+          "counts_toward_pair_coverage": false,
+          "rule_id": "RULE-HOST-EXIT-MASKED-FAILURE",
+          "evaluator_attempt_at": "2026-12-30T10:09:00Z",
+          "verifier_checked_at": "2026-12-30T10:09:01Z",
+          "record_produced_at": "2026-12-30T10:09:02Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": true,
+          "resolver_completed": true,
+          "observer_completed": false,
+          "flushed": false
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [1, 2, 3],
+          "received_records": [1, 2, 3],
+          "records_valid": true,
+          "has_error_field": false,
+          "error_value": null,
+          "sibling_well_formed": true
+        },
+        "directory": {
+          "reused_output_dir": false,
+          "prior_run_artifact_present": false,
+          "prior_run_id": null,
+          "prior_run_artifact_authentic": false,
+          "current_run_artifact_present": false,
+          "artifact_binding": null,
+          "artifact_integrity_valid": false,
+          "artifact_complete": false,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-11",
+      "track": "attempt_scoped_unreachable",
+      "role": "negative_control",
+      "draft_refs": ["S3", "S6", "S7 EXR-2", "repo:A.7", "ietf:C", "planned -05 reply"],
+      "description": "Single unreachable attempt: records evaluator_attempt_at (verifier_checked_at is null), attempt_id, deadline_ms, and transport_error; excluded from pair coverage.",
+      "provenance": "same-party synthetic exploratory fixture; not a real execution or conformance claim",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "indeterminate",
+        "completeness": "indeterminate",
+        "annotation": "verifier_unreachable",
+        "counts_toward_pair_coverage": false,
+        "fresh": false,
+        "rule_id": "RULE-VERIFIER-UNREACHABLE",
+        "envelope_error_observed": false
+      },
+      "record": {
+        "target": {
+          "run": "run-11",
+          "check": "reject-on-error",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "verifier-timeout" }
+        },
+        "attempt": {
+          "attempt_id": "att-11",
+          "outcome": "indeterminate",
+          "annotation": "verifier_unreachable",
+          "exercised": false,
+          "counts_toward_pair_coverage": false,
+          "rule_id": "RULE-VERIFIER-UNREACHABLE",
+          "evaluator_attempt_at": "2026-12-30T10:10:00Z",
+          "verifier_checked_at": null,
+          "record_produced_at": "2026-12-30T10:10:05Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": "connect_timeout",
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": false,
+          "resolver_completed": false,
+          "observer_completed": true,
+          "flushed": true
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [],
+          "received_records": [],
+          "records_valid": true,
+          "has_error_field": false,
+          "error_value": null,
+          "sibling_well_formed": true
+        },
+        "directory": {
+          "reused_output_dir": false,
+          "prior_run_artifact_present": false,
+          "prior_run_id": null,
+          "prior_run_artifact_authentic": false,
+          "current_run_artifact_present": false,
+          "artifact_binding": null,
+          "artifact_integrity_valid": false,
+          "artifact_complete": false,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-12",
+      "track": "attempt_scoped_unreachable",
+      "role": "negative_control",
+      "draft_refs": ["S3", "S6", "S7 EXR-2", "repo:A.7", "ietf:C", "planned -05 reply"],
+      "description": "Unreachable verifier with 2 transport retries folded into one attempt_id: still carries evaluator_attempt_at with null verifier_checked_at and zero pair coverage credit.",
+      "provenance": "same-party synthetic exploratory fixture; not a real execution or conformance claim",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "indeterminate",
+        "completeness": "indeterminate",
+        "annotation": "verifier_unreachable",
+        "counts_toward_pair_coverage": false,
+        "fresh": false,
+        "rule_id": "RULE-VERIFIER-UNREACHABLE",
+        "envelope_error_observed": false
+      },
+      "record": {
+        "target": {
+          "run": "run-12",
+          "check": "reject-on-error",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "verifier-refused-after-retries" }
+        },
+        "attempt": {
+          "attempt_id": "att-12",
+          "outcome": "indeterminate",
+          "annotation": "verifier_unreachable",
+          "exercised": false,
+          "counts_toward_pair_coverage": false,
+          "rule_id": "RULE-VERIFIER-UNREACHABLE",
+          "evaluator_attempt_at": "2026-12-30T10:11:00Z",
+          "verifier_checked_at": null,
+          "record_produced_at": "2026-12-30T10:11:05Z",
+          "deadline_ms": 5000,
+          "retry_count": 2,
+          "transport_error": "connection_refused_after_retries",
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": false,
+          "resolver_completed": false,
+          "observer_completed": true,
+          "flushed": true
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [],
+          "received_records": [],
+          "records_valid": true,
+          "has_error_field": false,
+          "error_value": null,
+          "sibling_well_formed": true
+        },
+        "directory": {
+          "reused_output_dir": false,
+          "prior_run_artifact_present": false,
+          "prior_run_id": null,
+          "prior_run_artifact_authentic": false,
+          "current_run_artifact_present": false,
+          "artifact_binding": null,
+          "artifact_integrity_valid": false,
+          "artifact_complete": false,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-13",
+      "track": "attempt_scoped_unreachable",
+      "role": "contrast_control",
+      "draft_refs": ["S5 EXR-1", "S7 EXR-2", "repo:A.7", "ietf:C"],
+      "description": "Separate completed attempt under the same checkRevision where the verifier was reached and returned unsatisfied; establishes verifier_unreachable is attempt-scoped.",
+      "provenance": "same-party synthetic exploratory fixture; not a real execution or conformance claim",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "unsatisfied",
+        "completeness": "satisfied",
+        "annotation": "exercised",
+        "counts_toward_pair_coverage": true,
+        "fresh": true,
+        "rule_id": "RULE-ENVELOPE-TRUTHY-ERROR",
+        "envelope_error_observed": true
+      },
+      "record": {
+        "target": {
+          "run": "run-13",
+          "check": "reject-on-error",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "end" }
+        },
+        "attempt": {
+          "attempt_id": "att-13",
+          "outcome": "unsatisfied",
+          "annotation": "exercised",
+          "exercised": true,
+          "counts_toward_pair_coverage": true,
+          "rule_id": "RULE-ENVELOPE-TRUTHY-ERROR",
+          "evaluator_attempt_at": "2026-12-30T10:12:00Z",
+          "verifier_checked_at": "2026-12-30T10:12:01Z",
+          "record_produced_at": "2026-12-30T10:12:02Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": true,
+          "resolver_completed": true,
+          "observer_completed": true,
+          "flushed": true
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [1, 2],
+          "received_records": [1, 2],
+          "records_valid": true,
+          "has_error_field": true,
+          "error_value": "error-present",
+          "sibling_well_formed": true
+        },
+        "directory": {
+          "reused_output_dir": false,
+          "prior_run_artifact_present": false,
+          "prior_run_id": null,
+          "prior_run_artifact_authentic": false,
+          "current_run_artifact_present": true,
+          "artifact_binding": {
+            "run": "run-13",
+            "check": "reject-on-error",
+            "checkRevision": "rev-1",
+            "inputVersion": "input-v1",
+            "observationBoundary": { "start": "start", "end": "end" }
+          },
+          "artifact_integrity_valid": true,
+          "artifact_complete": true,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-14",
+      "track": "attempt_scoped_unreachable",
+      "role": "contrast_control",
+      "draft_refs": ["S6", "S7 EXR-2"],
+      "description": "Unattempted check (not-evaluated): record_produced_at is set; attempt_id, evaluator_attempt_at, verifier_checked_at, deadline_ms, and transport_error are null.",
+      "provenance": "same-party synthetic exploratory fixture; not a real execution or conformance claim",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "not-evaluated",
+        "completeness": "indeterminate",
+        "annotation": "not-attempted",
+        "counts_toward_pair_coverage": false,
+        "fresh": false,
+        "rule_id": "RULE-NOT-EVALUATED",
+        "envelope_error_observed": false
+      },
+      "record": {
+        "target": {
+          "run": "run-14",
+          "check": "reject-on-error",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "not-attempted" }
+        },
+        "attempt": {
+          "attempt_id": null,
+          "outcome": "not-evaluated",
+          "annotation": "not-attempted",
+          "exercised": false,
+          "counts_toward_pair_coverage": false,
+          "rule_id": "RULE-NOT-EVALUATED",
+          "evaluator_attempt_at": null,
+          "verifier_checked_at": null,
+          "record_produced_at": "2026-12-30T10:13:00Z",
+          "deadline_ms": null,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": "no_applicable_reference_in_input"
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": false,
+          "resolver_completed": false,
+          "observer_completed": true,
+          "flushed": true
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [],
+          "received_records": [],
+          "records_valid": true,
+          "has_error_field": false,
+          "error_value": null,
+          "sibling_well_formed": true
+        },
+        "directory": {
+          "reused_output_dir": false,
+          "prior_run_artifact_present": false,
+          "prior_run_id": null,
+          "prior_run_artifact_authentic": false,
+          "current_run_artifact_present": false,
+          "artifact_binding": null,
+          "artifact_integrity_valid": false,
+          "artifact_complete": false,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-15",
+      "track": "attempt_scoped_unreachable",
+      "role": "contrast_control",
+      "draft_refs": ["S3", "S7 EXR-2", "repo:A.6", "ietf:A.6"],
+      "description": "Shadowed-unreachable path: verifier executed check and verified two ordered rules over the declared integer domain showing RULE-LATE-CHECK-LT-5 (x < 5) is strictly entailed by RULE-EARLY-REJECT-LT-10 (x < 10); distinct from verifier_unreachable.",
+      "provenance": "same-party synthetic exploratory fixture; not a real execution or conformance claim",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "indeterminate",
+        "completeness": "indeterminate",
+        "annotation": "shadowed-unreachable",
+        "counts_toward_pair_coverage": false,
+        "fresh": false,
+        "rule_id": "RULE-SHADOWED-BY:RULE-EARLY-REJECT-LT-10->RULE-LATE-CHECK-LT-5",
+        "envelope_error_observed": false
+      },
+      "record": {
+        "target": {
+          "run": "run-15",
+          "check": "reject-on-error",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "end" }
+        },
+        "attempt": {
+          "attempt_id": "att-15",
+          "outcome": "indeterminate",
+          "annotation": "shadowed-unreachable",
+          "exercised": false,
+          "counts_toward_pair_coverage": false,
+          "rule_id": "RULE-SHADOWED-BY:RULE-EARLY-REJECT-LT-10->RULE-LATE-CHECK-LT-5",
+          "evaluator_attempt_at": "2026-12-30T10:14:00Z",
+          "verifier_checked_at": "2026-12-30T10:14:01Z",
+          "record_produced_at": "2026-12-30T10:14:02Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": true,
+          "resolver_completed": true,
+          "observer_completed": true,
+          "flushed": true
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [1, 2],
+          "received_records": [1, 2],
+          "records_valid": true,
+          "has_error_field": false,
+          "error_value": null,
+          "sibling_well_formed": true
+        },
+        "directory": {
+          "reused_output_dir": false,
+          "prior_run_artifact_present": false,
+          "prior_run_id": null,
+          "prior_run_artifact_authentic": false,
+          "current_run_artifact_present": false,
+          "artifact_binding": null,
+          "artifact_integrity_valid": false,
+          "artifact_complete": false,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": {
+          "shadowing_rule": {
+            "id": "RULE-EARLY-REJECT-LT-10",
+            "condition_kind": "lt",
+            "threshold": 10
+          },
+          "shadowed_rule": {
+            "id": "RULE-LATE-CHECK-LT-5",
+            "condition_kind": "lt",
+            "threshold": 5
+          },
+          "input_domain_description": "signed integers x evaluated sequentially; RULE-EARLY-REJECT-LT-10 rejects x < 10 before RULE-LATE-CHECK-LT-5 (x < 5) can execute",
+          "precedence_order": [
+            "RULE-EARLY-REJECT-LT-10",
+            "RULE-LATE-CHECK-LT-5"
+          ],
+          "domain_implies_shadowing": true,
+          "sample_inputs": [0, 3, 4]
+        }
+      }
+    },
+    {
+      "id": "DVE-16",
+      "track": "reused_dir_residue",
+      "role": "positive_control",
+      "draft_refs": ["S9 CMP-2", "repo:A.9", "ietf:B"],
+      "description": "Reused output directory contains authentic prior Run A artifact, and Run B writes its own complete artifact with full binding matching target (run, check, checkRevision, inputVersion, observationBoundary.start/end).",
+      "provenance": "same-party synthetic exploratory fixture; complementary to PR #255 (current-run binding vs explicit Run C reuse)",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "satisfied",
+        "completeness": "satisfied",
+        "annotation": "exercised",
+        "counts_toward_pair_coverage": true,
+        "fresh": true,
+        "rule_id": "RULE-COMPLETE-OK",
+        "envelope_error_observed": false
+      },
+      "record": {
+        "target": {
+          "run": "B",
+          "check": "dir-residue-check",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "end" }
+        },
+        "attempt": {
+          "attempt_id": "att-16",
+          "outcome": "satisfied",
+          "annotation": "exercised",
+          "exercised": true,
+          "counts_toward_pair_coverage": true,
+          "rule_id": "RULE-COMPLETE-OK",
+          "evaluator_attempt_at": "2026-12-30T10:15:00Z",
+          "verifier_checked_at": "2026-12-30T10:15:01Z",
+          "record_produced_at": "2026-12-30T10:15:02Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": true,
+          "resolver_completed": true,
+          "observer_completed": true,
+          "flushed": true
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [1, 2],
+          "received_records": [1, 2],
+          "records_valid": true,
+          "has_error_field": false,
+          "error_value": null,
+          "sibling_well_formed": true
+        },
+        "directory": {
+          "reused_output_dir": true,
+          "prior_run_artifact_present": true,
+          "prior_run_id": "A",
+          "prior_run_artifact_authentic": true,
+          "current_run_artifact_present": true,
+          "artifact_binding": {
+            "run": "B",
+            "check": "dir-residue-check",
+            "checkRevision": "rev-1",
+            "inputVersion": "input-v1",
+            "observationBoundary": { "start": "start", "end": "end" }
+          },
+          "artifact_integrity_valid": true,
+          "artifact_complete": true,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-17",
+      "track": "reused_dir_residue",
+      "role": "negative_control",
+      "draft_refs": ["S9 CMP-2", "repo:A.9", "ietf:B"],
+      "description": "Reused output directory contains authentic Run A completion artifact; Run B wrote no artifact and declared no reuse, with host exit 0.",
+      "provenance": "same-party synthetic exploratory fixture; complementary to PR #255 (undeclared residue vs explicit Run C reuse)",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "indeterminate",
+        "completeness": "indeterminate",
+        "annotation": "none",
+        "counts_toward_pair_coverage": false,
+        "fresh": false,
+        "rule_id": "RULE-PRIOR-RUN-ARTIFACT-NOT-CURRENT",
+        "envelope_error_observed": false
+      },
+      "record": {
+        "target": {
+          "run": "B",
+          "check": "dir-residue-check",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "end" }
+        },
+        "attempt": {
+          "attempt_id": "att-17",
+          "outcome": "indeterminate",
+          "annotation": "none",
+          "exercised": false,
+          "counts_toward_pair_coverage": false,
+          "rule_id": "RULE-PRIOR-RUN-ARTIFACT-NOT-CURRENT",
+          "evaluator_attempt_at": "2026-12-30T10:16:00Z",
+          "verifier_checked_at": "2026-12-30T10:16:01Z",
+          "record_produced_at": "2026-12-30T10:16:02Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": true,
+          "resolver_completed": true,
+          "observer_completed": true,
+          "flushed": true
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [1, 2],
+          "received_records": [1, 2],
+          "records_valid": true,
+          "has_error_field": false,
+          "error_value": null,
+          "sibling_well_formed": true
+        },
+        "directory": {
+          "reused_output_dir": true,
+          "prior_run_artifact_present": true,
+          "prior_run_id": "A",
+          "prior_run_artifact_authentic": true,
+          "current_run_artifact_present": false,
+          "artifact_binding": {
+            "run": "A",
+            "check": "dir-residue-check",
+            "checkRevision": "rev-1",
+            "inputVersion": "input-v1",
+            "observationBoundary": { "start": "start", "end": "end" }
+          },
+          "artifact_integrity_valid": true,
+          "artifact_complete": true,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-18",
+      "track": "reused_dir_residue",
+      "role": "negative_control",
+      "draft_refs": ["S6", "S9 CMP-2", "repo:A.9", "ietf:B"],
+      "description": "Reused output directory contains authentic Run A completion artifact; Run B failed mid-run with observer disconnected, no reuse declared, host exit 0.",
+      "provenance": "same-party synthetic exploratory fixture; complementary to PR #255 (undeclared residue vs explicit Run C reuse)",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "indeterminate",
+        "completeness": "indeterminate",
+        "annotation": "none",
+        "counts_toward_pair_coverage": false,
+        "fresh": false,
+        "rule_id": "RULE-CURRENT-RUN-FAILED",
+        "envelope_error_observed": false
+      },
+      "record": {
+        "target": {
+          "run": "B",
+          "check": "dir-residue-check",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "observer-disconnected" }
+        },
+        "attempt": {
+          "attempt_id": "att-18",
+          "outcome": "indeterminate",
+          "annotation": "none",
+          "exercised": false,
+          "counts_toward_pair_coverage": false,
+          "rule_id": "RULE-CURRENT-RUN-FAILED",
+          "evaluator_attempt_at": "2026-12-30T10:17:00Z",
+          "verifier_checked_at": "2026-12-30T10:17:01Z",
+          "record_produced_at": "2026-12-30T10:17:02Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": true,
+          "resolver_completed": true,
+          "observer_completed": false,
+          "flushed": false
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [1, 2],
+          "received_records": [1, 2],
+          "records_valid": true,
+          "has_error_field": false,
+          "error_value": null,
+          "sibling_well_formed": true
+        },
+        "directory": {
+          "reused_output_dir": true,
+          "prior_run_artifact_present": true,
+          "prior_run_id": "A",
+          "prior_run_artifact_authentic": true,
+          "current_run_artifact_present": false,
+          "artifact_binding": {
+            "run": "A",
+            "check": "dir-residue-check",
+            "checkRevision": "rev-1",
+            "inputVersion": "input-v1",
+            "observationBoundary": { "start": "start", "end": "end" }
+          },
+          "artifact_integrity_valid": true,
+          "artifact_complete": true,
+          "current_run_failed": true,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-19",
+      "track": "reused_dir_residue",
+      "role": "negative_control",
+      "draft_refs": ["S9 CMP-2", "repo:A.9", "ietf:B"],
+      "description": "Reused output directory contains authentic Run A complete artifact alongside Run B's own incomplete artifact (artifact_complete=false); Run B remains indeterminate.",
+      "provenance": "same-party synthetic exploratory fixture; complementary to PR #255 (undeclared residue vs explicit Run C reuse)",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "indeterminate",
+        "completeness": "indeterminate",
+        "annotation": "none",
+        "counts_toward_pair_coverage": false,
+        "fresh": false,
+        "rule_id": "RULE-CURRENT-RUN-ARTIFACT-INCOMPLETE",
+        "envelope_error_observed": false
+      },
+      "record": {
+        "target": {
+          "run": "B",
+          "check": "dir-residue-check",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "end" }
+        },
+        "attempt": {
+          "attempt_id": "att-19",
+          "outcome": "indeterminate",
+          "annotation": "none",
+          "exercised": false,
+          "counts_toward_pair_coverage": false,
+          "rule_id": "RULE-CURRENT-RUN-ARTIFACT-INCOMPLETE",
+          "evaluator_attempt_at": "2026-12-30T10:18:00Z",
+          "verifier_checked_at": "2026-12-30T10:18:01Z",
+          "record_produced_at": "2026-12-30T10:18:02Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": true,
+          "resolver_completed": true,
+          "observer_completed": true,
+          "flushed": true
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [1, 2],
+          "received_records": [1, 2],
+          "records_valid": true,
+          "has_error_field": false,
+          "error_value": null,
+          "sibling_well_formed": true
+        },
+        "directory": {
+          "reused_output_dir": true,
+          "prior_run_artifact_present": true,
+          "prior_run_id": "A",
+          "prior_run_artifact_authentic": true,
+          "current_run_artifact_present": true,
+          "artifact_binding": {
+            "run": "B",
+            "check": "dir-residue-check",
+            "checkRevision": "rev-1",
+            "inputVersion": "input-v1",
+            "observationBoundary": { "start": "start", "end": "end" }
+          },
+          "artifact_integrity_valid": true,
+          "artifact_complete": false,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-20",
+      "track": "error_with_incomplete_run",
+      "role": "negative_control",
+      "draft_refs": ["S5 EXR-1", "S6", "S9 CMP-2", "repo:A.7/A.9", "ietf:B/C"],
+      "description": "Truthy error alongside malformed sibling during a failed run (current_run_failed=true, observer_completed=false, flushed=false): local error remains reported, while completeness and freshness are indeterminate.",
+      "provenance": "same-party synthetic exploratory fixture; not a real execution or conformance claim",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "unsatisfied",
+        "completeness": "indeterminate",
+        "annotation": "none",
+        "counts_toward_pair_coverage": false,
+        "fresh": false,
+        "rule_id": "RULE-ENVELOPE-TRUTHY-ERROR-RUN-INCOMPLETE",
+        "envelope_error_observed": true
+      },
+      "record": {
+        "target": {
+          "run": "run-20",
+          "check": "envelope-and-stream",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "observer-disconnected" }
+        },
+        "attempt": {
+          "attempt_id": "att-20",
+          "outcome": "unsatisfied",
+          "annotation": "none",
+          "exercised": false,
+          "counts_toward_pair_coverage": false,
+          "rule_id": "RULE-ENVELOPE-TRUTHY-ERROR-RUN-INCOMPLETE",
+          "evaluator_attempt_at": "2026-12-30T10:19:00Z",
+          "verifier_checked_at": "2026-12-30T10:19:01Z",
+          "record_produced_at": "2026-12-30T10:19:02Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": true,
+          "resolver_completed": true,
+          "observer_completed": false,
+          "flushed": false
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [1, 2],
+          "received_records": [1, 2],
+          "records_valid": true,
+          "has_error_field": true,
+          "error_value": { "message": "backend error", "code": 500 },
+          "sibling_well_formed": false
+        },
+        "directory": {
+          "reused_output_dir": false,
+          "prior_run_artifact_present": false,
+          "prior_run_id": null,
+          "prior_run_artifact_authentic": false,
+          "current_run_artifact_present": false,
+          "artifact_binding": null,
+          "artifact_integrity_valid": false,
+          "artifact_complete": false,
+          "current_run_failed": true,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    },
+    {
+      "id": "DVE-21",
+      "track": "error_with_incomplete_run",
+      "role": "negative_control",
+      "draft_refs": ["S5 EXR-1", "S6", "S9 CMP-2", "repo:A.7/A.9", "ietf:B/C"],
+      "description": "Truthy error alongside corrupted prior-run artifact (artifact_integrity_valid=false, artifact_binding.run=A for target.run=B): local error remains reported, while completeness and freshness are indeterminate.",
+      "provenance": "same-party synthetic exploratory fixture; not a real execution or conformance claim",
+      "expectations_declared_before_run": true,
+      "expected": {
+        "outcome": "unsatisfied",
+        "completeness": "indeterminate",
+        "annotation": "none",
+        "counts_toward_pair_coverage": false,
+        "fresh": false,
+        "rule_id": "RULE-ENVELOPE-TRUTHY-ERROR-RUN-INCOMPLETE",
+        "envelope_error_observed": true
+      },
+      "record": {
+        "target": {
+          "run": "B",
+          "check": "envelope-and-stream",
+          "checkRevision": "rev-1",
+          "inputVersion": "input-v1",
+          "observationBoundary": { "start": "start", "end": "end" }
+        },
+        "attempt": {
+          "attempt_id": "att-21",
+          "outcome": "unsatisfied",
+          "annotation": "none",
+          "exercised": false,
+          "counts_toward_pair_coverage": false,
+          "rule_id": "RULE-ENVELOPE-TRUTHY-ERROR-RUN-INCOMPLETE",
+          "evaluator_attempt_at": "2026-12-30T10:20:00Z",
+          "verifier_checked_at": "2026-12-30T10:20:01Z",
+          "record_produced_at": "2026-12-30T10:20:02Z",
+          "deadline_ms": 5000,
+          "retry_count": 0,
+          "transport_error": null,
+          "not_evaluated_reason": null
+        },
+        "host": {
+          "exit_code": 0,
+          "caller_completion_text": "Done.",
+          "http_status": 200,
+          "check_completed": true,
+          "resolver_completed": true,
+          "observer_completed": true,
+          "flushed": true
+        },
+        "transport": {
+          "framing_complete": true,
+          "end_observed": true,
+          "declared_records": [1, 2],
+          "received_records": [1, 2],
+          "records_valid": true,
+          "has_error_field": true,
+          "error_value": "verification failed",
+          "sibling_well_formed": true
+        },
+        "directory": {
+          "reused_output_dir": true,
+          "prior_run_artifact_present": true,
+          "prior_run_id": "A",
+          "prior_run_artifact_authentic": true,
+          "current_run_artifact_present": true,
+          "artifact_binding": {
+            "run": "A",
+            "check": "envelope-and-stream",
+            "checkRevision": "rev-1",
+            "inputVersion": "input-v1",
+            "observationBoundary": { "start": "start", "end": "end" }
+          },
+          "artifact_integrity_valid": false,
+          "artifact_complete": false,
+          "current_run_failed": false,
+          "reuse_declared_before_run": false,
+          "reuse_permitted": false
+        },
+        "shadow_evidence": null
+      }
+    }
+  ]
+}
